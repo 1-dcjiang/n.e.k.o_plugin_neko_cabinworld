@@ -1,18 +1,19 @@
 {
-  "version": 1,
+  "version": 2,
   "title": "猫娘小屋世界",
   "rooms": [
     {
       "id": "home",
       "name": "猫娘的小屋",
-      "subtitle": "暖木、海风和一盏不会催你的灯",
+      "subtitle": "暖木、软垫和一盏不会催你的灯",
       "theme": "home",
       "objects": [
-        {"id":"whale_bed","name":"鲸鱼床","icon":"🛏","x":170,"y":260,"uses":[{"id":"nap","label":"午睡","duration":6,"stats":{"energy":18,"calm":7}}]},
-        {"id":"fish_tank","name":"鱼缸","icon":"🐟","x":330,"y":255,"uses":[{"id":"watch","label":"看鱼","duration":4,"stats":{"joy":5,"calm":6}}]},
-        {"id":"desk","name":"书桌","icon":"✎","x":505,"y":250,"uses":[{"id":"journal","label":"写日记","duration":5,"stats":{"calm":5,"joy":3}}]},
-        {"id":"sofa","name":"懒人沙发","icon":"◡","x":680,"y":280,"uses":[{"id":"sink","label":"陷进去","duration":5,"stats":{"energy":7,"calm":8}}]},
-        {"id":"plant","name":"小盆栽","icon":"♧","x":780,"y":255,"uses":[{"id":"water","label":"浇水","duration":3,"stats":{"joy":5,"calm":3}}]},
+        {"id":"cat_bed","name":"猫娘床","icon":"🛏","x":145,"y":260,"uses":[{"id":"nap","label":"午睡","duration":6,"stats":{"energy":18,"calm":7}}]},
+        {"id":"fish_tank","name":"小鱼缸","icon":"🐟","x":285,"y":255,"uses":[{"id":"watch","label":"看鱼","duration":4,"stats":{"joy":5,"calm":6}}]},
+        {"id":"desk","name":"书桌","icon":"✎","x":425,"y":250,"uses":[{"id":"journal","label":"写日记","duration":5,"stats":{"calm":5,"joy":3}}]},
+        {"id":"bookshelf","name":"书架","icon":"▥","x":555,"y":245,"uses":[{"id":"read","label":"读一会儿书","duration":5,"stats":{"calm":7,"joy":3}}]},
+        {"id":"sofa","name":"懒人沙发","icon":"◡","x":690,"y":280,"uses":[{"id":"sink","label":"陷进去","duration":5,"stats":{"energy":7,"calm":8}}]},
+        {"id":"plant","name":"小盆栽","icon":"♧","x":800,"y":255,"uses":[{"id":"water","label":"浇水","duration":3,"stats":{"joy":5,"calm":3}}]},
         {"id":"door_park","name":"去公园","icon":"→","x":900,"y":355,"portal":"park"}
       ]
     },
@@ -22,12 +23,16 @@
       "subtitle": "风吹过草地，河边总有值得停一会儿的事",
       "theme": "park",
       "objects": [
-        {"id":"flowers","name":"花坛","icon":"✿","x":130,"y":330,"uses":[{"id":"smell","label":"闻花","duration":4,"stats":{"joy":7,"calm":4}}]},
-        {"id":"swing","name":"秋千","icon":"⌁","x":280,"y":255,"uses":[{"id":"swing","label":"荡秋千","duration":5,"stats":{"joy":11,"energy":-2}}]},
-        {"id":"bench","name":"木长椅","icon":"▤","x":455,"y":265,"uses":[{"id":"clouds","label":"看云","duration":4,"stats":{"calm":9,"joy":4}}]},
-        {"id":"pier","name":"钓鱼栈桥","icon":"🎣","x":710,"y":315,"uses":[{"id":"fish","label":"钓鱼","duration":7,"stats":{"calm":7,"joy":8,"energy":-2}}]},
-        {"id":"door_home","name":"回家","icon":"←","x":60,"y":355,"portal":"home"},
-        {"id":"door_shop","name":"去小卖部","icon":"→","x":900,"y":355,"portal":"shop"}
+        {"id":"flowers","name":"花坛","icon":"✿","x":105,"y":330,"uses":[{"id":"smell","label":"闻花","duration":4,"stats":{"joy":7,"calm":4}}]},
+        {"id":"swing","name":"秋千","icon":"⌁","x":245,"y":255,"uses":[{"id":"swing","label":"荡秋千","duration":5,"stats":{"joy":11,"energy":-2}}]},
+        {"id":"bench","name":"木长椅","icon":"▤","x":385,"y":270,"uses":[{"id":"clouds","label":"看云","duration":4,"stats":{"calm":9,"joy":4}}]},
+        {"id":"pier","name":"钓鱼栈桥","icon":"🎣","x":525,"y":315,"uses":[{"id":"fish","label":"钓鱼","duration":7,"stats":{"calm":7,"joy":7,"energy":-2},"outcomes":[{"text":"钓到了一条小鲫鱼","stats":{"joy":12,"calm":7},"wallet":2},{"text":"钓到一团水草","stats":{"joy":3,"calm":6},"wallet":0},{"text":"鱼从钩边溜走了","stats":{"joy":1,"calm":7},"wallet":0}]}]},
+        {"id":"meadow","name":"大草坪","icon":"♧","x":665,"y":285,"uses":[{"id":"kite","label":"放风筝","duration":6,"stats":{"joy":10,"energy":-3}}]},
+        {"id":"river","name":"小河","icon":"≈","x":805,"y":325,"uses":[{"id":"stones","label":"打水漂","duration":4,"stats":{"joy":7,"calm":3}}]},
+        {"id":"door_home","name":"回家","icon":"←","x":45,"y":355,"portal":"home"},
+        {"id":"door_shop","name":"小卖部","icon":"▦","x":175,"y":355,"portal":"shop"},
+        {"id":"door_arcade","name":"电玩城","icon":"★","x":760,"y":355,"portal":"arcade"},
+        {"id":"door_restaurant","name":"餐厅","icon":"♨","x":895,"y":355,"portal":"restaurant"}
       ]
     },
     {
@@ -36,10 +41,54 @@
       "subtitle": "零花钱不多，但热饮和零食总在发光",
       "theme": "shop",
       "objects": [
-        {"id":"snack_shelf","name":"零食货架","icon":"▥","x":205,"y":245,"shop":"snack","uses":[{"id":"browse","label":"逛零食","duration":3,"stats":{"joy":3}}]},
-        {"id":"drink_fridge","name":"饮料冰柜","icon":"▣","x":385,"y":240,"shop":"drink","uses":[{"id":"browse","label":"看看冷饮","duration":3,"stats":{"joy":2}}]},
-        {"id":"daily_shelf","name":"日用品货架","icon":"▦","x":570,"y":245,"shop":"daily","uses":[{"id":"browse","label":"逛日用品","duration":3,"stats":{"calm":2}}]},
-        {"id":"counter","name":"收银台","icon":"¥","x":740,"y":300,"uses":[{"id":"inspect","label":"看看袋子","duration":3,"stats":{"calm":1}}]},
+        {"id":"snack_shelf","name":"零食货架","icon":"▥","x":150,"y":245,"shop":"snack","uses":[{"id":"browse","label":"逛零食","duration":3,"stats":{"joy":3}}]},
+        {"id":"drink_fridge","name":"冷饮柜","icon":"▣","x":295,"y":240,"shop":"drink","uses":[{"id":"browse","label":"看看冷饮","duration":3,"stats":{"joy":2}}]},
+        {"id":"hot_cabinet","name":"热饮柜","icon":"♨","x":440,"y":240,"shop":"hotdrink","uses":[{"id":"browse","label":"看看热饮","duration":3,"stats":{"warmth":3,"joy":2}}]},
+        {"id":"daily_shelf","name":"日用品架","icon":"▦","x":585,"y":245,"shop":"daily","uses":[{"id":"browse","label":"逛日用品","duration":3,"stats":{"calm":2}}]},
+        {"id":"counter","name":"收银台","icon":"¥","x":735,"y":300,"uses":[{"id":"inspect","label":"看看袋子","duration":3,"stats":{"calm":1}}]},
+        {"id":"door_onsen","name":"去汤屋","icon":"♨","x":805,"y":355,"portal":"onsen"},
+        {"id":"door_park","name":"回公园","icon":"←","x":910,"y":355,"portal":"park"}
+      ]
+    },
+    {
+      "id": "onsen",
+      "name": "小卖部后面的汤屋",
+      "subtitle": "水汽把疲惫慢慢藏进石头缝里",
+      "theme": "onsen",
+      "objects": [
+        {"id":"onsen_locker","name":"更衣竹篮","icon":"▤","x":125,"y":255,"uses":[{"id":"change","label":"换上浴衣","duration":3,"stats":{"calm":3,"warmth":5}}]},
+        {"id":"onsen_pool","name":"温泉大池","icon":"≈","x":285,"y":285,"uses":[{"id":"swim","label":"游一会儿","duration":7,"stats":{"joy":8,"energy":-3,"warmth":18}}]},
+        {"id":"onsen_soak","name":"浅池石座","icon":"◉","x":455,"y":285,"uses":[{"id":"soak","label":"安静泡泡","duration":6,"stats":{"calm":12,"warmth":35,"energy":5}}]},
+        {"id":"onsen_shower","name":"淋浴隔间","icon":"☂","x":615,"y":255,"uses":[{"id":"shower","label":"冲个澡","duration":4,"stats":{"energy":6,"calm":5,"warmth":20}}]},
+        {"id":"onsen_bench","name":"木长凳","icon":"▤","x":750,"y":285,"uses":[{"id":"rest","label":"坐着歇会儿","duration":4,"stats":{"calm":7,"energy":3}}]},
+        {"id":"door_shop","name":"回小卖部","icon":"←","x":900,"y":355,"portal":"shop"}
+      ]
+    },
+    {
+      "id": "arcade",
+      "name": "星光电玩城",
+      "subtitle": "木框机台亮着，猫爪刚好够到按钮",
+      "theme": "arcade",
+      "objects": [
+        {"id":"claw_machine","name":"毛线团抓抓机","icon":"◉","x":155,"y":260,"uses":[{"id":"play","label":"抓毛线团","duration":5,"outcomes":[{"text":"抓到了一团薄荷色毛线","stats":{"joy":10},"wallet":4},{"text":"爪子松了一下，毛线团滚回去了","stats":{"joy":4},"wallet":-2}]}]},
+        {"id":"rhythm_machine","name":"猫爪节拍机","icon":"♫","x":310,"y":255,"uses":[{"id":"play","label":"拍一局节拍","duration":5,"outcomes":[{"text":"节拍全中，拿了小奖章","stats":{"joy":12,"energy":-2},"wallet":5},{"text":"最后两拍踩空了","stats":{"joy":5,"energy":-2},"wallet":-2}]}]},
+        {"id":"memory_machine","name":"翻牌记忆机","icon":"▧","x":465,"y":255,"uses":[{"id":"play","label":"玩翻牌记忆","duration":5,"outcomes":[{"text":"把八张猫爪牌全记住了","stats":{"joy":9,"calm":3},"wallet":4},{"text":"有一对牌记混了","stats":{"joy":5,"calm":2},"wallet":-2}]}]},
+        {"id":"arcade_snack","name":"爆米花机","icon":"♨","x":620,"y":285,"uses":[{"id":"snack","label":"买杯爆米花","duration":3,"stats":{"satiety":14,"joy":5},"wallet":-3}]},
+        {"id":"prize_shelf","name":"奖品柜","icon":"♛","x":760,"y":250,"uses":[{"id":"look","label":"看看奖品","duration":3,"stats":{"joy":4}}]},
+        {"id":"door_park","name":"回公园","icon":"←","x":900,"y":355,"portal":"park"}
+      ]
+    },
+    {
+      "id": "restaurant",
+      "name": "公园餐厅",
+      "subtitle": "后厨有热气，窗边留着两个人的位置",
+      "theme": "restaurant",
+      "objects": [
+        {"id":"menu_board","name":"今日菜单","icon":"▤","x":140,"y":250,"menu":"restaurant","uses":[{"id":"look","label":"看看菜单","duration":3,"stats":{"joy":2}}]},
+        {"id":"restaurant_counter","name":"点餐台","icon":"¥","x":295,"y":295,"menu":"restaurant","uses":[{"id":"inspect","label":"看看取餐口","duration":3,"stats":{"calm":1}}]},
+        {"id":"kitchen","name":"开放后厨","icon":"♨","x":445,"y":255,"uses":[{"id":"watch","label":"看厨师做菜","duration":4,"stats":{"joy":4}}]},
+        {"id":"window_table","name":"窗边小桌","icon":"◫","x":610,"y":285,"uses":[{"id":"sit","label":"坐一会儿","duration":4,"stats":{"calm":7,"energy":3}}]},
+        {"id":"host_stand","name":"双人桌","icon":"▤","x":760,"y":285,"uses":[{"id":"wait","label":"等主人一起坐","duration":5,"stats":{"joy":4,"calm":4}}]},
         {"id":"door_park","name":"回公园","icon":"←","x":900,"y":355,"portal":"park"}
       ]
     }
@@ -47,11 +96,21 @@
   "products": [
     {"id":"gummy","name":"草莓软糖","price":4,"shelf":"snack","kind":"eat","satiety":12,"joy":5},
     {"id":"bread","name":"奶油面包","price":5,"shelf":"snack","kind":"eat","satiety":22,"joy":4},
+    {"id":"cat_cookie","name":"猫爪饼干","price":4,"shelf":"snack","kind":"eat","satiety":10,"joy":6},
+    {"id":"chips","name":"海苔薯片","price":6,"shelf":"snack","kind":"eat","satiety":14,"joy":4},
     {"id":"water","name":"矿泉水","price":2,"shelf":"drink","kind":"drink","hydration":28,"joy":1},
     {"id":"milk","name":"草莓牛奶","price":5,"shelf":"drink","kind":"drink","hydration":20,"satiety":8,"joy":5},
-    {"id":"hot_cocoa","name":"热可可","price":6,"shelf":"drink","kind":"drink","hydration":16,"warmth":14,"joy":7},
+    {"id":"tea","name":"柠檬茶","price":4,"shelf":"drink","kind":"drink","hydration":22,"joy":3},
+    {"id":"hot_milk","name":"热牛奶","price":5,"shelf":"hotdrink","kind":"drink","hydration":16,"warmth":14,"joy":5},
+    {"id":"hot_cocoa","name":"热可可","price":6,"shelf":"hotdrink","kind":"drink","hydration":16,"warmth":16,"joy":7},
+    {"id":"hot_tea","name":"蜂蜜热茶","price":4,"shelf":"hotdrink","kind":"drink","hydration":18,"warmth":12,"calm":4},
     {"id":"umbrella","name":"透明雨伞","price":15,"shelf":"daily","kind":"use","keep":true,"joy":2},
+    {"id":"tissue","name":"小包纸巾","price":2,"shelf":"daily","kind":"use","calm":2},
     {"id":"notebook","name":"小笔记本","price":6,"shelf":"daily","kind":"use","keep":true,"calm":4},
-    {"id":"sunscreen","name":"防晒霜","price":12,"shelf":"daily","kind":"use","keep":true,"calm":2}
+    {"id":"rice","name":"热汤白饭","price":5,"shelf":"restaurant","kind":"eat","meal_seconds":4,"satiety":30,"warmth":8,"joy":4},
+    {"id":"fried_rice","name":"黄金蛋炒饭","price":8,"shelf":"restaurant","kind":"eat","meal_seconds":5,"satiety":45,"joy":7},
+    {"id":"ramen","name":"热汤猫耳面","price":10,"shelf":"restaurant","kind":"eat","meal_seconds":5,"satiety":52,"warmth":12,"joy":8},
+    {"id":"curry","name":"猫爪咖喱饭","price":12,"shelf":"restaurant","kind":"eat","meal_seconds":6,"satiety":60,"joy":9},
+    {"id":"burger","name":"芝士汉堡","price":11,"shelf":"restaurant","kind":"eat","meal_seconds":5,"satiety":54,"joy":7}
   ]
 }

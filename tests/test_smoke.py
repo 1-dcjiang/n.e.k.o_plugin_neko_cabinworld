@@ -20,5 +20,12 @@ def test_world_and_config_are_data_only():
     config = json.loads(
         (ROOT / "data" / "config" / "game.json").read_text(encoding="utf-8")
     )
-    assert {room["id"] for room in world["rooms"]} == {"home", "park", "shop"}
+    assert {room["id"] for room in world["rooms"]} == {
+        "home",
+        "park",
+        "shop",
+        "onsen",
+        "arcade",
+        "restaurant",
+    }
     assert config["bag_slots"] == 12

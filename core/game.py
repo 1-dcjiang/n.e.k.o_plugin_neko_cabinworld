@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import random
 import time
 from collections.abc import Iterable
 from dataclasses import dataclass
@@ -175,6 +176,17 @@ class CabinGame:
                     float(self.data["stats"][key]) + float(delta)
                 )
 
+    def _apply_wallet(self, delta: int) -> None:
+        if not delta:
+            return
+        self.data["wallet"] = max(
+            0,
+            min(
+                max(0, int(self.options.wallet_cap)),
+                int(self.data["wallet"]) + int(delta),
+            ),
+        )
+
     def _append_log(self, text: str, now: float) -> None:
         self.data["log"].insert(0, {
             "text": text,
@@ -205,6 +217,7 @@ class CabinGame:
         if not isinstance(activity, dict) or now < float(activity.get("ends_at", 0)):
             return
         self._apply_stats(activity.get("stats") or {})
+        self._apply_wallet(int(activity.get("wallet", 0) or 0))
         text = str(activity.get("completion") or "做完了一件事")
         self._append_log(text, now)
         self.data["activity"] = None
@@ -254,7 +267,17 @@ class CabinGame:
         )
         if not use:
             return {"ok": False, "error": "这个物件不能这样使用"}
+        outcome: dict[str, Any] = {}
+        outcomes = use.get("outcomes")
+        if isinstance(outcomes, list) and outcomes:
+            outcome = random.Random(f"{stamp:.6f}:{object_id}:{use_id}").choice(outcomes)
         duration = max(1.0, float(use.get("duration", 4)))
+        stats = dict(outcome.get("stats") or use.get("stats") or {})
+        wallet = int(outcome.get("wallet", use.get("wallet", 0)) or 0)
+        completion = str(
+            outcome.get("text")
+            or f"在{obj.get('name', object_id)}{use.get('label', '互动')}"
+        )
         self.data["activity"] = {
             "kind": "use",
             "object_id": object_id,
@@ -263,13 +286,52 @@ class CabinGame:
             "label": use.get("label", "互动"),
             "started_at": stamp,
             "ends_at": stamp + duration,
-            "stats": dict(use.get("stats") or {}),
-            "completion": f"在{obj.get('name', object_id)}{use.get('label', '互动')}",
+            "stats": stats,
+            "wallet": wallet,
+            "completion": completion,
         }
         self._save()
         return {
             "ok": True,
             "summary": f"开始{use.get('label', '互动')}",
+            "state": self.snapshot(stamp),
+        }
+
+    def order(self, product_id: str, now: float | None = None) -> dict[str, Any]:
+        stamp = now or time.time()
+        self._advance(stamp)
+        if self.data["room"] != "restaurant":
+            return {"ok": False, "error": "要先到餐厅才能点餐"}
+        if self._busy():
+            return {"ok": False, "error": "正在做别的事"}
+        product = self._product(product_id)
+        if not product or product.get("shelf") != "restaurant":
+            return {"ok": False, "error": "菜单里没有这道菜"}
+        price = max(0, int(product.get("price", 0)))
+        if int(self.data["wallet"]) < price:
+            return {"ok": False, "error": "零花钱不够"}
+        self.data["wallet"] = int(self.data["wallet"]) - price
+        duration = max(1.0, float(product.get("meal_seconds", 5)))
+        self.data["activity"] = {
+            "kind": "meal",
+            "object_id": "restaurant",
+            "object_name": "公园餐厅",
+            "use": "eat",
+            "label": f"吃{product.get('name', product_id)}",
+            "started_at": stamp,
+            "ends_at": stamp + duration,
+            "stats": {
+                key: product[key]
+                for key in STAT_KEYS
+                if key in product
+            },
+            "wallet": 0,
+            "completion": f"在餐厅吃了{product.get('name', product_id)}",
+        }
+        self._save()
+        return {
+            "ok": True,
+            "summary": f"点了一份{product.get('name', product_id)}",
             "state": self.snapshot(stamp),
         }
 
@@ -374,8 +436,30 @@ class CabinGame:
             mood_line = "今天心情亮晶晶的。"
         else:
             mood_line = "想和你一起在屋里待一会儿。"
+        local_now = datetime.fromtimestamp(stamp, tz=LOCAL_TZ)
+        hour = local_now.hour
+        if 5 <= hour < 9:
+            day_phase = "清晨"
+        elif 9 <= hour < 17:
+            day_phase = "白天"
+        elif 17 <= hour < 20:
+            day_phase = "傍晚"
+        else:
+            day_phase = "夜晚"
+        weather_names = (
+            ("晴天", "☀"),
+            ("多云", "☁"),
+            ("小雨", "☂"),
+            ("微风", "♧"),
+        )
+        weather_name, weather_icon = weather_names[
+            (local_now.date().toordinal() + hour // 4) % len(weather_names)
+        ]
         return {
             "server_time": stamp,
+            "clock": local_now.strftime("%H:%M"),
+            "day_phase": day_phase,
+            "weather": {"name": weather_name, "icon": weather_icon},
             "room": room.get("id"),
             "room_name": room.get("name"),
             "stats": [
@@ -402,34 +486,54 @@ class CabinGame:
         value = (text or "").strip()
         if any(word in value for word in ("停下", "取消", "别做了")):
             return self.stop(now)
+        stamp = now or time.time()
+        self._advance(stamp)
+        if self._busy():
+            return {"ok": False, "error": "正在做别的事，可以先让我停下"}
         room_words = (
             (("回家", "小屋"), "home"),
             (("公园", "散步"), "park"),
             (("小卖部", "商店", "买东西"), "shop"),
+            (("汤屋", "温泉", "泡汤"), "onsen"),
+            (("电玩城", "街机"), "arcade"),
+            (("餐厅", "吃饭"), "restaurant"),
         )
         for words, room_id in room_words:
             if any(word in value for word in words):
-                return self.move(room_id, now)
+                return self.move(room_id, stamp)
         action_words = (
-            (("睡", "午睡", "休息"), "whale_bed", "nap"),
+            (("睡觉", "午睡", "猫娘床"), "cat_bed", "nap"),
             (("看鱼", "鱼缸"), "fish_tank", "watch"),
             (("写日记", "日记"), "desk", "journal"),
+            (("看书", "读书"), "bookshelf", "read"),
             (("秋千",), "swing", "swing"),
             (("钓鱼",), "pier", "fish"),
             (("看云", "发呆"), "bench", "clouds"),
+            (("放风筝",), "meadow", "kite"),
+            (("泡汤", "泡温泉"), "onsen_soak", "soak"),
+            (("淋浴", "洗澡"), "onsen_shower", "shower"),
+            (("抓毛线", "抓娃娃"), "claw_machine", "play"),
+            (("节拍",), "rhythm_machine", "play"),
+            (("翻牌", "记忆游戏"), "memory_machine", "play"),
         )
         for words, object_id, use_id in action_words:
-            if (
-                any(word in value for word in words)
-                and object_id in {o.get("id") for o in self.objects()}
-            ):
-                return self.interact(object_id, use_id, now)
+            if not any(word in value for word in words):
+                continue
+            for room in self.rooms():
+                if any(obj.get("id") == object_id for obj in room.get("objects", [])):
+                    self.data["room"] = str(room.get("id"))
+                    self._append_log(f"走到了{room.get('name')}", stamp)
+                    return self.interact(object_id, use_id, stamp)
         for product in self.products():
             name = str(product.get("name", ""))
             if name and name in value:
                 if str(product.get("id")) in self.data["bag"]:
-                    return self.eat(str(product["id"]), now)
-                return self.buy(str(product["id"]), now)
+                    return self.eat(str(product["id"]), stamp)
+                if product.get("shelf") == "restaurant":
+                    self.data["room"] = "restaurant"
+                    return self.order(str(product["id"]), stamp)
+                self.data["room"] = "shop"
+                return self.buy(str(product["id"]), stamp)
         return {
             "ok": False,
             "error": "没听懂要做什么，可以说去公园、睡觉、钓鱼或买水",

@@ -22,7 +22,7 @@ def test_session_key_isolated_by_channel_and_user():
 def test_interaction_completes_and_changes_stats(tmp_path):
     game = CabinGame(_world(), CabinOptions(), tmp_path / "save.json", now=1000)
     before = game.snapshot(1000)["stats"][3]["value"]
-    started = game.interact("whale_bed", "nap", now=1000)
+    started = game.interact("cat_bed", "nap", now=1000)
     assert started["ok"]
     assert started["state"]["activity"]["label"] == "午睡"
     game.snapshot(1007)
@@ -53,3 +53,26 @@ def test_command_parser_moves_and_acts(tmp_path):
     assert game.command("去公园", now=1000)["ok"]
     assert game.command("钓鱼", now=1001)["ok"]
     assert game.snapshot(1001)["activity"]["object_id"] == "pier"
+
+
+def test_restaurant_order_deducts_and_feeds(tmp_path):
+    game = CabinGame(_world(), CabinOptions(), tmp_path / "save.json", now=1000)
+    assert game.move("restaurant", now=1000)["ok"]
+    wallet = game.snapshot(1000)["wallet"]
+    satiety = game.snapshot(1000)["stats"][0]["value"]
+    ordered = game.order("rice", now=1001)
+    assert ordered["ok"]
+    assert ordered["state"]["wallet"] == wallet - 5
+    game.snapshot(1007)
+    assert game.snapshot(1007)["stats"][0]["value"] > satiety
+
+
+def test_clock_weather_and_arcade_outcome(tmp_path):
+    game = CabinGame(_world(), CabinOptions(), tmp_path / "save.json", now=1000)
+    state = game.snapshot(1000)
+    assert state["clock"]
+    assert state["weather"]["name"]
+    assert state["day_phase"]
+    assert game.move("arcade", now=1000)["ok"]
+    assert game.interact("claw_machine", "play", now=1001)["ok"]
+    assert game.snapshot(1001)["activity"]["completion"]

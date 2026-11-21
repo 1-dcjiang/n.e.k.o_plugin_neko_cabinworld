@@ -101,6 +101,9 @@ class DemoClient {
   defaultState() {
     return {
       server_time: Date.now() / 1000,
+      clock: new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" }),
+      day_phase: "白天",
+      weather: { name: "晴天", icon: "☀" },
       room: "home",
       room_name: "猫娘的小屋",
       stats: [
@@ -135,6 +138,7 @@ class DemoClient {
       for (const stat of this.state.stats) {
         stat.value = clamp(stat.value + (activity.stats[stat.id] || 0), 0, 100);
       }
+      this.state.wallet = clamp(this.state.wallet + (activity.wallet || 0), 0, 160);
       this.state.log.unshift({ text: activity.completion, at: "刚刚" });
       this.state.activity = null;
       this.persist();
@@ -158,6 +162,9 @@ class DemoClient {
       const object = this.room().objects.find((entry) => entry.id === args.object);
       const use = object?.uses?.find((entry) => entry.id === args.use);
       if (!object || !use) return { ok: false, error: "这个物件不能这样使用" };
+      const outcome = use.outcomes?.length
+        ? use.outcomes[Math.floor(Math.random() * use.outcomes.length)]
+        : null;
       const now = Date.now() / 1000;
       this.state.activity = {
         kind: "use",
@@ -167,8 +174,9 @@ class DemoClient {
         label: use.label,
         started_at: now,
         ends_at: now + use.duration,
-        stats: use.stats || {},
-        completion: `在${object.name}${use.label}`,
+        stats: outcome?.stats || use.stats || {},
+        wallet: outcome?.wallet || use.wallet || 0,
+        completion: outcome?.text || `在${object.name}${use.label}`,
         progress: 0,
       };
       this.persist();
@@ -186,6 +194,33 @@ class DemoClient {
       if (item) item.count += 1;
       else this.state.bag.push({ id: product.id, name: product.name, count: 1, kind: product.kind });
       this.state.log.unshift({ text: `买了${product.name}`, at: "刚刚" });
+      this.persist();
+    } else if (action === "order") {
+      const product = this.world.products.find((entry) => entry.id === args.product);
+      if (!product || product.shelf !== "restaurant") {
+        return { ok: false, error: "菜单里没有这道菜" };
+      }
+      if (this.state.room !== "restaurant") return { ok: false, error: "要先到餐厅" };
+      if (this.state.wallet < product.price) return { ok: false, error: "零花钱不够" };
+      this.state.wallet -= product.price;
+      const now = Date.now() / 1000;
+      this.state.activity = {
+        kind: "meal",
+        object_id: "restaurant",
+        object_name: "公园餐厅",
+        use: "eat",
+        label: `吃${product.name}`,
+        started_at: now,
+        ends_at: now + (product.meal_seconds || 5),
+        stats: Object.fromEntries(
+          ["satiety", "hydration", "joy", "energy", "calm", "warmth"]
+            .filter((key) => product[key])
+            .map((key) => [key, product[key]]),
+        ),
+        wallet: 0,
+        completion: `在餐厅吃了${product.name}`,
+        progress: 0,
+      };
       this.persist();
     } else if (action === "eat") {
       const item = this.state.bag.find((entry) => entry.id === args.product);
@@ -238,6 +273,30 @@ const THEMES = {
     floor: "#7f9f8c",
     floorAlt: "#6e8e7c",
     curtain: "#7db3c9",
+  },
+  onsen: {
+    sky: "#2a3d45",
+    wall: "#b38d70",
+    wallLight: "#d2b18c",
+    floor: "#6f8d8c",
+    floorAlt: "#617f80",
+    curtain: "#789b9e",
+  },
+  arcade: {
+    sky: "#111a33",
+    wall: "#293452",
+    wallLight: "#3b4667",
+    floor: "#1d2742",
+    floorAlt: "#283554",
+    curtain: "#7e62bd",
+  },
+  restaurant: {
+    sky: "#3b3040",
+    wall: "#e7c49b",
+    wallLight: "#f4dec0",
+    floor: "#8d6d58",
+    floorAlt: "#765746",
+    curtain: "#b56d66",
   },
 };
 
@@ -344,6 +403,7 @@ function updateCatTarget() {
 function renderState() {
   $("#room-title").textContent = currentRoom().name;
   $("#room-description").textContent = currentRoom().subtitle;
+  $("#world-clock").textContent = `${state.weather?.icon || "☀"} ${state.weather?.name || "晴天"} · ${state.day_phase || "白天"} ${state.clock || ""}`;
   $("#wallet-label").textContent = `¥ ${state.wallet}`;
   $("#mood-line").textContent = state.mood_line;
   renderNavigation();
@@ -392,7 +452,11 @@ function showObjectActions(object) {
   if (object.shop) {
     box.append(actionButton("打开商品", () => openShop(object.shop)));
   }
+  if (object.menu) {
+    box.append(actionButton("看看菜单", () => openShop(object.menu)));
+  }
   for (const use of object.uses || []) {
+    if (object.menu && use.id === "look") continue;
     box.append(actionButton(use.label, async () => {
       const result = await act({ action: "use", object: object.id, use: use.id });
       if (result?.ok) showToast(result.summary || use.label);
@@ -408,11 +472,12 @@ function showObjectActions(object) {
 
 function openShop(shelf) {
   document.querySelector(".shop-drawer")?.remove();
+  const isRestaurant = shelf === "restaurant";
   const drawer = document.createElement("section");
   drawer.className = "shop-drawer";
   drawer.innerHTML = `
     <div class="shop-head">
-      <div><span class="eyebrow">SMALL SHOP</span><h2>今天买点什么</h2></div>
+      <div><span class="eyebrow">${isRestaurant ? "RESTAURANT MENU" : "SMALL SHOP"}</span><h2>${isRestaurant ? "今天想吃什么" : "今天买点什么"}</h2></div>
       <button type="button" class="close-shop">×</button>
     </div>
     <div class="shop-products"></div>
@@ -422,11 +487,17 @@ function openShop(shelf) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "product-card";
-    const kind = product.kind === "drink" ? "饮料" : product.kind === "eat" ? "食物" : "用品";
+    const kind = isRestaurant
+      ? "餐厅现做"
+      : product.kind === "drink"
+        ? "饮料"
+        : product.kind === "eat"
+          ? "食物"
+          : "用品";
     button.innerHTML = `<span class="product-name">${product.name}</span><span class="product-meta">${kind}</span><strong>¥${product.price}</strong>`;
     button.addEventListener("click", async () => {
-      const result = await act({ action: "buy", product: product.id });
-      if (result?.ok) showToast(`买到了${product.name}`);
+      const result = await act({ action: isRestaurant ? "order" : "buy", product: product.id });
+      if (result?.ok) showToast(isRestaurant ? `点好了${product.name}` : `买到了${product.name}`);
     });
     productList.append(button);
   }
@@ -546,10 +617,58 @@ function drawRoom(ctx, room) {
       ctx.arc(780, 120, 62, 0, Math.PI * 2);
       ctx.fill();
     }
+    if (room.theme === "onsen") {
+      ctx.fillStyle = "rgba(238,247,242,.24)";
+      for (const [x, y, r] of [[260, 110, 40], [315, 86, 30], [590, 120, 45], [650, 90, 28]]) {
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.strokeStyle = "rgba(255,255,255,.24)";
+      ctx.lineWidth = 2;
+      for (let y = 250; y < 300; y += 14) {
+        ctx.beginPath();
+        ctx.moveTo(205, y);
+        ctx.bezierCurveTo(300, y - 8, 410, y + 8, 525, y);
+        ctx.stroke();
+      }
+    }
+    if (room.theme === "arcade") {
+      ctx.fillStyle = "rgba(240,183,93,.16)";
+      for (const [x, y, r] of [[110, 85, 4], [250, 125, 3], [510, 92, 5], [720, 145, 3], [825, 78, 4]]) {
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.strokeStyle = "rgba(126,98,189,.65)";
+      ctx.lineWidth = 5;
+      ctx.strokeRect(230, 60, 480, 178);
+    }
+    if (room.theme === "restaurant") {
+      ctx.fillStyle = "#2e3f48";
+      roundRect(ctx, 610, 62, 230, 100, 8);
+      ctx.fill();
+      ctx.fillStyle = "#f6e7c8";
+      ctx.font = '20px "Microsoft YaHei", sans-serif';
+      ctx.textAlign = "center";
+      ctx.fillText("今日菜单", 725, 100);
+      ctx.font = '13px "Microsoft YaHei", sans-serif';
+      ctx.fillText("热汤 · 米饭 · 小食", 725, 132);
+    }
   }
 
   ctx.fillStyle = theme.floor;
   ctx.fillRect(0, 320, WIDTH, 220);
+  if (room.theme === "restaurant") {
+    for (let x = -40; x < WIDTH + 40; x += 80) {
+      for (let y = 320; y < HEIGHT; y += 44) {
+        if (((x / 80) + (y / 44)) % 2 === 0) {
+          ctx.fillStyle = "rgba(255,246,224,.12)";
+          ctx.fillRect(x, y, 40, 22);
+        }
+      }
+    }
+  }
   for (let x = -40; x < WIDTH + 40; x += 80) {
     ctx.fillStyle = theme.floorAlt;
     ctx.globalAlpha = 0.5;

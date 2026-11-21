@@ -84,6 +84,7 @@ button {
 
 .room-nav {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 6px;
 }
@@ -112,6 +113,8 @@ button {
 .top-actions {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 10px;
 }
 

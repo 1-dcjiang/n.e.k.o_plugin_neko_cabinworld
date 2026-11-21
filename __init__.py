@@ -103,6 +103,8 @@ class NekoCabinWorldPlugin(NekoPluginBase):
             )
         if action == "buy":
             return game.buy(str(args.get("product") or ""))
+        if action == "order":
+            return game.order(str(args.get("product") or ""))
         if action == "eat":
             return game.eat(str(args.get("product") or ""))
         if action == "stop":
@@ -120,7 +122,7 @@ class NekoCabinWorldPlugin(NekoPluginBase):
             "properties": {
                 "action": {
                     "type": "string",
-                    "enum": ["move", "use", "buy", "eat", "stop", "command"],
+                    "enum": ["move", "use", "buy", "order", "eat", "stop", "command"],
                 },
                 "room": {"type": "string"},
                 "object": {"type": "string"},
@@ -173,7 +175,7 @@ class NekoCabinWorldPlugin(NekoPluginBase):
             "properties": {
                 "action": {
                     "type": "string",
-                    "enum": ["move", "use", "buy", "eat", "stop", "command"],
+                    "enum": ["move", "use", "buy", "order", "eat", "stop", "command"],
                 },
                 "room": {"type": "string", "enum": ["home", "park", "shop"]},
                 "object": {"type": "string"},
