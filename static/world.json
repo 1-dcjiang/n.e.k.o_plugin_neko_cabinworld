@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "title": "猫娘小屋世界",
+  "rooms": [
+    {
+      "id": "home",
+      "name": "猫娘的小屋",
+      "subtitle": "暖木、海风和一盏不会催你的灯",
+      "theme": "home",
+      "objects": [
+        {"id":"whale_bed","name":"鲸鱼床","icon":"🛏","x":170,"y":260,"uses":[{"id":"nap","label":"午睡","duration":6,"stats":{"energy":18,"calm":7}}]},
+        {"id":"fish_tank","name":"鱼缸","icon":"🐟","x":330,"y":255,"uses":[{"id":"watch","label":"看鱼","duration":4,"stats":{"joy":5,"calm":6}}]},
+        {"id":"desk","name":"书桌","icon":"✎","x":505,"y":250,"uses":[{"id":"journal","label":"写日记","duration":5,"stats":{"calm":5,"joy":3}}]},
+        {"id":"sofa","name":"懒人沙发","icon":"◡","x":680,"y":280,"uses":[{"id":"sink","label":"陷进去","duration":5,"stats":{"energy":7,"calm":8}}]},
+        {"id":"plant","name":"小盆栽","icon":"♧","x":780,"y":255,"uses":[{"id":"water","label":"浇水","duration":3,"stats":{"joy":5,"calm":3}}]},
+        {"id":"door_park","name":"去公园","icon":"→","x":900,"y":355,"portal":"park"}
+      ]
+    },
+    {
+      "id": "park",
+      "name": "小屋旁的公园",
+      "subtitle": "风吹过草地，河边总有值得停一会儿的事",
+      "theme": "park",
+      "objects": [
+        {"id":"flowers","name":"花坛","icon":"✿","x":130,"y":330,"uses":[{"id":"smell","label":"闻花","duration":4,"stats":{"joy":7,"calm":4}}]},
+        {"id":"swing","name":"秋千","icon":"⌁","x":280,"y":255,"uses":[{"id":"swing","label":"荡秋千","duration":5,"stats":{"joy":11,"energy":-2}}]},
+        {"id":"bench","name":"木长椅","icon":"▤","x":455,"y":265,"uses":[{"id":"clouds","label":"看云","duration":4,"stats":{"calm":9,"joy":4}}]},
+        {"id":"pier","name":"钓鱼栈桥","icon":"🎣","x":710,"y":315,"uses":[{"id":"fish","label":"钓鱼","duration":7,"stats":{"calm":7,"joy":8,"energy":-2}}]},
+        {"id":"door_home","name":"回家","icon":"←","x":60,"y":355,"portal":"home"},
+        {"id":"door_shop","name":"去小卖部","icon":"→","x":900,"y":355,"portal":"shop"}
+      ]
+    },
+    {
+      "id": "shop",
+      "name": "公园小卖部",
+      "subtitle": "零花钱不多，但热饮和零食总在发光",
+      "theme": "shop",
+      "objects": [
+        {"id":"snack_shelf","name":"零食货架","icon":"▥","x":205,"y":245,"shop":"snack","uses":[{"id":"browse","label":"逛零食","duration":3,"stats":{"joy":3}}]},
+        {"id":"drink_fridge","name":"饮料冰柜","icon":"▣","x":385,"y":240,"shop":"drink","uses":[{"id":"browse","label":"看看冷饮","duration":3,"stats":{"joy":2}}]},
+        {"id":"daily_shelf","name":"日用品货架","icon":"▦","x":570,"y":245,"shop":"daily","uses":[{"id":"browse","label":"逛日用品","duration":3,"stats":{"calm":2}}]},
+        {"id":"counter","name":"收银台","icon":"¥","x":740,"y":300,"uses":[{"id":"inspect","label":"看看袋子","duration":3,"stats":{"calm":1}}]},
+        {"id":"door_park","name":"回公园","icon":"←","x":900,"y":355,"portal":"park"}
+      ]
+    }
+  ],
+  "products": [
+    {"id":"gummy","name":"草莓软糖","price":4,"shelf":"snack","kind":"eat","satiety":12,"joy":5},
+    {"id":"bread","name":"奶油面包","price":5,"shelf":"snack","kind":"eat","satiety":22,"joy":4},
+    {"id":"water","name":"矿泉水","price":2,"shelf":"drink","kind":"drink","hydration":28,"joy":1},
+    {"id":"milk","name":"草莓牛奶","price":5,"shelf":"drink","kind":"drink","hydration":20,"satiety":8,"joy":5},
+    {"id":"hot_cocoa","name":"热可可","price":6,"shelf":"drink","kind":"drink","hydration":16,"warmth":14,"joy":7},
+    {"id":"umbrella","name":"透明雨伞","price":15,"shelf":"daily","kind":"use","keep":true,"joy":2},
+    {"id":"notebook","name":"小笔记本","price":6,"shelf":"daily","kind":"use","keep":true,"calm":4},
+    {"id":"sunscreen","name":"防晒霜","price":12,"shelf":"daily","kind":"use","keep":true,"calm":2}
+  ]
+}

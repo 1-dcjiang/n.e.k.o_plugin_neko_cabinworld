@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#14253b" />
+    <title>猫娘小屋世界</title>
+    <script type="module" crossorigin src="./assets/index-B8JSlj1N.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BIJIM4tg.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">⌂</span>
+          <div>
+            <strong>猫娘小屋</strong>
+            <small>NEKO × CABIN LIFE</small>
+          </div>
+        </div>
+        <nav id="room-nav" class="room-nav" aria-label="房间"></nav>
+        <div class="top-actions">
+          <span id="connection-pill" class="pill">连接中</span>
+          <button id="reset-view" class="icon-button" type="button" title="回到角色">◎</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="world-card">
+          <div id="game-root" aria-label="猫娘的小屋"></div>
+          <div class="world-caption">
+            <div>
+              <span class="eyebrow">CURRENT ROOM</span>
+              <h1 id="room-title">小鲸鱼的家</h1>
+              <p id="room-description"></p>
+            </div>
+            <div id="activity-chip" class="activity-chip">正在发呆</div>
+          </div>
+          <div id="object-actions" class="object-actions" hidden></div>
+        </section>
+
+        <aside class="sidebar">
+          <section class="panel welcome-panel">
+            <div class="avatar-medallion">猫</div>
+            <div>
+              <span class="eyebrow">TODAY AT HOME</span>
+              <h2 id="cat-name">猫娘</h2>
+              <p id="mood-line">今天想怎么过呢？</p>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-title">
+              <h3>身体与心情</h3>
+              <span id="wallet-label">¥ 30</span>
+            </div>
+            <div id="stats-list" class="stats-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-title">
+              <h3>随身小包</h3>
+              <span id="bag-count">0 / 12</span>
+            </div>
+            <div id="bag-list" class="item-list empty-state">背包空空的</div>
+          </section>
+
+          <section class="panel log-panel">
+            <div class="panel-title">
+              <h3>今天发生了什么</h3>
+              <button id="toggle-log" class="text-button" type="button">收起</button>
+            </div>
+            <div id="activity-log" class="activity-log"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+  </body>
+</html>

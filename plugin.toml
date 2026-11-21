@@ -1,0 +1,40 @@
+[plugin]
+id = "neko_cabinworld"
+type = "plugin"
+name = "猫娘小屋世界"
+description = "给猫娘一个可以生活的 HTML 像素小屋：会走动、休息、去公园、逛小卖部、吃东西并记录每天发生的小事。"
+short_description = "N.E.K.O 猫娘 HTML 小屋世界：房间、身体状态、日常互动和陪玩工具。"
+keywords = ["小屋世界", "猫娘小屋", "生活模拟", "HTML 游戏", "陪玩", "像素游戏", "cabin"]
+version = "0.1.0"
+entry = "plugin.plugins.neko_cabinworld:NekoCabinWorldPlugin"
+
+[plugin.author]
+name = "N.E.K.O Team"
+
+[plugin.sdk]
+recommended = ">=0.1.0,<0.2.0"
+supported = ">=0.1.0,<0.3.0"
+
+[plugin_runtime]
+enabled = true
+auto_start = false
+
+[plugin.store]
+enabled = true
+
+[plugin.ui]
+enabled = true
+
+[[plugin.ui.panel]]
+id = "main"
+title = "猫娘小屋世界"
+entry = "static/index.html"
+context = "dashboard"
+permissions = ["state:read", "action:call"]
+
+[[plugin.ui.guide]]
+id = "guide"
+title = "使用指南"
+entry = "docs/ui/guide.md"
+mode = "markdown"
+permissions = ["state:read"]

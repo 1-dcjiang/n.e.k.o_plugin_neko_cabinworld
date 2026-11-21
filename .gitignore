@@ -1,0 +1,10 @@
+node_modules/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+store.db
+*.neko-plugin
+*.neko-bundle
+.coverage
+coverage.xml

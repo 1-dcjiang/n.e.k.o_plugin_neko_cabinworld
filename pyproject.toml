@@ -1,0 +1,29 @@
+[project]
+name = "neko-cabinworld"
+version = "0.1.0"
+description = "N.E.K.O HTML pixel cabin companion plugin."
+requires-python = ">=3.10"
+license = "Apache-2.0"
+
+[tool.neko.build]
+exclude_dirs = [
+    "node_modules",
+    "frontend-src",
+    ".github",
+    ".vscode",
+    "tests",
+    ".pytest_cache",
+    ".ruff_cache",
+    "__pycache__",
+]
+exclude_files = [
+    "package.json",
+    "package-lock.json",
+    "tsconfig.json",
+    "vite.config.ts",
+    "index.html",
+    "pytest.ini",
+    "ruff.toml",
+    "pyproject.toml",
+    "README.md",
+]
