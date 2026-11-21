@@ -19,9 +19,6 @@ supported = ">=0.1.0,<0.3.0"
 enabled = true
 auto_start = false
 
-[plugin.store]
-enabled = true
-
 [plugin.ui]
 enabled = true
 

@@ -30,3 +30,13 @@ python -m pytest -q tests
 ```
 
 前端源码在 `frontend-src/`，构建后的插件静态面板在 `static/`。
+
+## 规范化检查
+
+```powershell
+$env:PYTHONPATH = "E:\pythonxx\tkry\neko源码\N.E.K.O"
+python -m plugin.neko_plugin_cli check .
+python -m plugin.neko_plugin_cli build . -o dist\neko_cabinworld.neko-plugin
+```
+
+`data/config/game.json` 是实际运行配置；`config.example.toml` 只记录字段，不参与运行。

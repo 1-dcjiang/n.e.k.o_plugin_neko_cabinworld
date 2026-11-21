@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "N.E.K.O HTML pixel cabin companion plugin."
 requires-python = ">=3.10"
 license = "Apache-2.0"
+dependencies = []
 
 [tool.neko.build]
 exclude_dirs = [
@@ -17,11 +18,11 @@ exclude_dirs = [
     "__pycache__",
 ]
 exclude_files = [
+    ".gitignore",
     "package.json",
     "package-lock.json",
     "tsconfig.json",
     "vite.config.ts",
-    "index.html",
     "pytest.ini",
     "ruff.toml",
     "pyproject.toml",

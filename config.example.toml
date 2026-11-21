@@ -1,0 +1,6 @@
+# Browser-game defaults are persisted with the plugin in data/config/game.json.
+# This example documents the accepted fields without making plugin.toml mutable.
+[neko_cabinworld]
+daily_allowance = 20
+wallet_cap = 160
+bag_slots = 12
