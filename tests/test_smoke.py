@@ -16,9 +16,7 @@ def test_manifest_and_static_bundle():
 
 
 def test_world_and_config_are_data_only():
-    world = json.loads(
-        (ROOT / "data" / "web" / "world.json").read_text(encoding="utf-8")
-    )
+    world = json.loads((ROOT / "static" / "world.json").read_text(encoding="utf-8"))
     config = json.loads(
         (ROOT / "data" / "config" / "game.json").read_text(encoding="utf-8")
     )

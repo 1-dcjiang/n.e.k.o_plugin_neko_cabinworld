@@ -1,6 +1,6 @@
 # 宿主接入与权限清单
 
-`neko_cabinworld` 是一个纯 HTML 生活模拟插件。Phaser 负责房间与角色动画，Python 插件负责时间、身体、金钱、背包、存档和工具回执。
+`neko_cabinworld` 是一个纯 HTML 生活模拟插件。原生 Canvas 负责房间与角色动画，Python 插件负责时间、身体、金钱、背包、存档和工具回执。
 
 ## 红线
 

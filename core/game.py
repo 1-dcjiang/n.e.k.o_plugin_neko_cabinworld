@@ -57,7 +57,7 @@ class CabinOptions:
 class CabinGame:
     """One user's cabin simulation.
 
-    Rules stay outside Phaser. The frontend only renders the state and asks for
+    Rules stay outside the Canvas renderer. The frontend only renders the state and asks for
     actions through the plugin entries.
     """
 

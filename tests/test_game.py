@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def _world():
-    return json.loads((ROOT / "data" / "web" / "world.json").read_text(encoding="utf-8"))
+    return json.loads((ROOT / "static" / "world.json").read_text(encoding="utf-8"))
 
 
 def test_session_key_isolated_by_channel_and_user():

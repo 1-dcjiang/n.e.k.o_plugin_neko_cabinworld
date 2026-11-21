@@ -161,6 +161,8 @@ button {
 
 #game-root canvas {
   display: block;
+  width: 100%;
+  height: auto;
 }
 
 .world-caption {

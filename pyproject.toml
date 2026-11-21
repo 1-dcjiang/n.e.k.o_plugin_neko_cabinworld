@@ -8,10 +8,6 @@ dependencies = []
 
 [tool.neko.build]
 exclude_dirs = [
-    "node_modules",
-    "frontend-src",
-    ".github",
-    ".vscode",
     "tests",
     ".pytest_cache",
     ".ruff_cache",
@@ -19,11 +15,6 @@ exclude_dirs = [
 ]
 exclude_files = [
     ".gitignore",
-    "package.json",
-    "package-lock.json",
-    "tsconfig.json",
-    "vite.config.ts",
-    "pytest.ini",
     "ruff.toml",
     "pyproject.toml",
     "README.md",

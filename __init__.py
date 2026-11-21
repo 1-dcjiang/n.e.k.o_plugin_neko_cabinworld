@@ -49,7 +49,7 @@ class NekoCabinWorldPlugin(NekoPluginBase):
                 wallet_cap=int(section.get("wallet_cap", 160) or 160),
                 bag_slots=int(section.get("bag_slots", 12) or 12),
             )
-            world_path = Path(self.config_dir) / "data" / "web" / "world.json"
+            world_path = Path(self.config_dir) / "static" / "world.json"
             world = json.loads(world_path.read_text(encoding="utf-8"))
             save_dir = Path(self.data_path("saves"))
             self.store = CabinSessionStore(world, save_dir, options)

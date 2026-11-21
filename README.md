@@ -8,10 +8,11 @@ N.E.K.O 的 HTML 原生生活模拟插件。它把 Cabin World 的核心玩法�
 
 当前 Cabin World 是约 148MB 的 Godot 原生项目，依赖 TCP、本地文件和原生窗口。N.E.K.O 插件市场又不接收 `.wasm`、`.exe` 等二进制文件。因此本项目保留玩法幻想，重新实现为：
 
-- Phaser + TypeScript：房间、角色移动和动画。
-- HTML + CSS：状态、背包、日志和操作层。
+- 原生 HTML + CSS + Canvas：房间、角色移动和动画。
 - Python：唯一可信的游戏状态机、存档和聊天工具。
 - 程序化占位美术：先验证玩法，后续可整体替换为正式原创素材。
+
+运行时不依赖 Node.js、npm、Phaser 或前端构建器。
 
 ## 玩法
 
@@ -26,12 +27,10 @@ N.E.K.O 的 HTML 原生生活模拟插件。它把 Cabin World 的核心玩法�
 ## 开发
 
 ```powershell
-npm install
-npm run build
 python -m pytest -q tests
 ```
 
-前端源码在 `frontend-src/`，构建后的插件静态面板在 `static/`。
+HTML、CSS、Canvas 脚本和世界数据都直接位于 `static/`，修改后刷新面板即可。
 
 ## 开发检查
 
