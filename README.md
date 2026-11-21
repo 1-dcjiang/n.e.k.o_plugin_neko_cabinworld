@@ -1,4 +1,6 @@
-# 猫娘小屋世界
+# 猫娘小屋世界（开发草稿）
+
+> 当前版本只用于玩法开发和浏览器测试，尚未达到发布与打包阶段。
 
 N.E.K.O 的 HTML 原生生活模拟插件。它把 Cabin World 的核心玩法重新实现为独立的浏览器小世界：猫娘拥有身体、零花钱和一间自己的房子，会去公园、逛小卖部、互动并记录每天做了什么。
 
@@ -31,12 +33,11 @@ python -m pytest -q tests
 
 前端源码在 `frontend-src/`，构建后的插件静态面板在 `static/`。
 
-## 规范化检查
+## 开发检查
 
 ```powershell
 $env:PYTHONPATH = "E:\pythonxx\tkry\neko源码\N.E.K.O"
 python -m plugin.neko_plugin_cli check .
-python -m plugin.neko_plugin_cli build . -o dist\neko_cabinworld.neko-plugin
 ```
 
 `data/config/game.json` 是实际运行配置；`config.example.toml` 只记录字段，不参与运行。
