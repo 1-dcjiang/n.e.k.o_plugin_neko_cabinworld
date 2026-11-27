@@ -6,6 +6,7 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 LINK = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+WINDOWS_ABSOLUTE_PATH = re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:[\\/]")
 FORBIDDEN = (
     "frey",
     "cozy-room",
@@ -34,6 +35,10 @@ def test_markdown_links_and_references_are_current():
         if "当前开发进度：" not in text:
             failures.append(
                 f"{document.relative_to(ROOT)} is missing the current progress note"
+            )
+        if WINDOWS_ABSOLUTE_PATH.search(text):
+            failures.append(
+                f"{document.relative_to(ROOT)} contains a machine-specific Windows path"
             )
         for token in FORBIDDEN:
             if token in lowered:

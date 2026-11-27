@@ -170,7 +170,7 @@ Three.js 位于 `static/vendor/three/`，家具模型构建器位于
 ## 开发检查
 
 ```powershell
-$env:PYTHONPATH = "E:\pythonxx\tkry\neko源码\N.E.K.O"
+$env:PYTHONPATH = "<N.E.K.O 源码目录>"
 python -m plugin.neko_plugin_cli check .
 ```
 
