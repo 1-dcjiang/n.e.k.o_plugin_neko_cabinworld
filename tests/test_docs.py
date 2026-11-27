@@ -64,3 +64,11 @@ def test_docs_only_describe_v2_entry():
     assert 'entry = "static/house-v2/index.html"' in manifest
     assert "static/index.html" not in readme
     assert "static/v2/" not in readme
+
+
+def test_furniture_five_view_sources_are_categorized():
+    root = ROOT / "art-source" / "furniture" / "five-view"
+    files = sorted(root.glob("*.png"))
+    assert len(files) == 15
+    assert all(path.stem.replace("-", "").isalpha() for path in files)
+    assert (root / "README.md").is_file()

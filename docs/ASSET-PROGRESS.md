@@ -67,6 +67,8 @@ Git。
 - `static/assets/materials/floors/`：六套地面材质。
 - `static/vendor/three/`：Three.js 模块和许可。
 - `static/vendor/furniture/`：家具模型库和许可。
+- `art-source/furniture/five-view/`：15 张卧室、客厅、书房、阳台和家电五视图设计稿，
+  只作为后续建模源，不进入运行时。
 
 ## 验收记录
 
@@ -76,7 +78,8 @@ Git。
 - 厨房和卫生间门洞寻路通过。
 - 卧床上步、沙发入座、宠物猫互动和微波炉台面互动均完成浏览器实测。
 - 六间房在 1280×720 使用独立机位完成门位、落点与遮挡检查。
-- `pytest` 47 passed，Ruff、V2 JavaScript 语法检查和 `git diff --check` 通过。
+- 独立家具、家电五视图已按卧室、客厅、书房、阳台分组归档。
+- `pytest` 48 passed，Ruff、V2 JavaScript 语法检查和 `git diff --check` 通过。
 
 最终总览：
 

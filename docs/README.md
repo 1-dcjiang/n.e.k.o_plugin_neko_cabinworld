@@ -1,7 +1,7 @@
 # 文档索引
 
 > 当前开发进度：V2-only，旧运行入口已完全删除；家具实验源文件不进入仓库。
-> 最近验证为 47 tests passed，Ruff、V2 JavaScript 语法检查和差异检查通过。
+> 最近验证为 48 tests passed，Ruff、V2 JavaScript 语法检查和差异检查通过。
 
 ## 使用与运行
 
