@@ -70,8 +70,10 @@ Git。
 - `art-source/furniture/five-view/`：15 张卧室、客厅、书房、阳台和家电五视图设计稿，
   只作为后续建模源，不进入运行时。
 
-角色、房间、家具、UI 和开发素材的著作权归 `miaoluoxue` 所有，项目原创内容按
-Apache-2.0 授权；第三方组件继续使用各自许可，详见
+房间、家具、UI 和项目自有开发素材的著作权归 `miaoluoxue` 所有，项目原创内容按
+Apache-2.0 授权。Yui 角色模型、动作数据和派生外观归
+[N.E.K.O 宿主项目](https://github.com/Project-N-E-K-O/N.E.K.O) 所有，不适用本项目
+Apache-2.0。第三方组件继续使用各自许可，详见
 [`ASSET-RIGHTS.md`](./ASSET-RIGHTS.md) 和
 [`../THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md)。
 

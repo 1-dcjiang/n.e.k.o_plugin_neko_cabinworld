@@ -5,10 +5,10 @@
 
 ## 权属声明
 
-除 [`THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md) 列出的第三方组件外，
-本项目以下原创或由项目所有者提供给项目的素材，其著作权归 **miaoluoxue** 所有：
+除 [`THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md) 列出的第三方组件和
+Yui 宿主角色模型外，本项目以下原创或由项目所有者提供给项目的素材，
+其著作权归 **miaoluoxue** 所有：
 
-- Yui 角色模型、动作数据和角色兜底图。
 - 猫娘设定图、表情、动作和宠物猫设计。
 - 六间住宅概念图、平面图、墙面、地面和材质。
 - 家具与家电五视图、程序化模型设计和最终渲染图。
@@ -26,6 +26,12 @@ granted below.
 Apache-2.0 允许商业使用、修改、分发和再许可，并包含明确的专利授权条款。
 
 ## 第三方边界
+
+- `static/assets/models/yui.vrm`、`static/assets/models/yui-motion.glb`
+  以及对应的角色模型、材质和派生外观归
+  [N.E.K.O 宿主项目](https://github.com/Project-N-E-K-O/N.E.K.O) 所有。
+- Yui 素材不纳入 `miaoluoxue` 的素材权属声明，也不由本项目 Apache-2.0
+  再许可；使用和再分发应遵循宿主项目适用的许可与发布规则。
 
 - Three.js 和家具模型库继续按各自 MIT 许可使用。
 - 第三方代码、名称和素材不因本项目声明而改变权属。

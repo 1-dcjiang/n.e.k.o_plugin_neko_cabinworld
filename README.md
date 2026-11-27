@@ -179,8 +179,10 @@ python -m plugin.neko_plugin_cli check .
 
 ## 版权与许可
 
-项目代码、角色设定、房间与家具素材、UI 源图和展示图的著作权归
-`miaoluoxue` 所有，并按 Apache License 2.0 开源。分发时必须保留
+项目代码、房间与家具素材、UI 源图和展示图的著作权归 `miaoluoxue` 所有，
+并按 Apache License 2.0 开源。Yui 角色模型、动作数据和派生角色外观归
+[N.E.K.O 宿主项目](https://github.com/Project-N-E-K-O/N.E.K.O) 所有，
+不纳入本项目的素材权属声明或 Apache-2.0 再许可。分发时必须保留
 [`LICENSE`](./LICENSE) 和 [`NOTICE`](./NOTICE)。
 
 项目中保留的第三方库继续适用各自许可，详见

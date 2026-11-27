@@ -17,3 +17,11 @@
 
 The copyright and permission notices in those license files must be retained
 when redistributing the corresponding third-party code.
+
+## Yui character assets
+
+- Location: `static/assets/models/yui.vrm`, `static/assets/models/yui-motion.glb`
+- Ownership: N.E.K.O host project
+- Project: https://github.com/Project-N-E-K-O/N.E.K.O
+- License: use and redistribution are subject to the host project's applicable
+  terms and are not covered by this repository's Apache-2.0 license.

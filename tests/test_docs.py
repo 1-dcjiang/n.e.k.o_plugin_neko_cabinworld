@@ -26,7 +26,7 @@ def markdown_files() -> list[Path]:
         ROOT / "THIRD-PARTY-NOTICES.md",
         *sorted((ROOT / "docs").rglob("*.md")),
         *sorted((ROOT / "art-source").rglob("*.md")),
-        ROOT / "static" / "assets" / "README.md",
+        *sorted((ROOT / "static").rglob("*.md")),
     ]
 
 
@@ -92,7 +92,10 @@ def test_project_and_third_party_licenses_are_complete():
     assert "Apache License" in license_text
     assert "Copyright 2026 miaoluoxue" in license_text
     assert "Copyright 2026 miaoluoxue" in notice
+    assert "https://github.com/Project-N-E-K-O/N.E.K.O" in notice
     assert "著作权归 **miaoluoxue** 所有" in rights
+    assert "Yui 宿主角色模型" in rights
+    assert "https://github.com/Project-N-E-K-O/N.E.K.O" in rights
     assert project["project"]["license"] == "Apache-2.0"
     assert project["project"]["authors"] == [{"name": "miaoluoxue"}]
     assert manifest["plugin"]["author"]["name"] == "miaoluoxue"

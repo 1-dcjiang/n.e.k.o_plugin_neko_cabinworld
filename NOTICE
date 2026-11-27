@@ -3,3 +3,10 @@ Copyright 2026 miaoluoxue
 
 This product includes third-party open-source software.
 See THIRD-PARTY-NOTICES.md and the license files under static/vendor/.
+
+Yui character model, related motion data, materials, and derived character
+appearance are provided by the N.E.K.O host project:
+https://github.com/Project-N-E-K-O/N.E.K.O
+They are not claimed as original project assets and are not relicensed under
+this repository's Apache-2.0 license. Their use is subject to the host
+project's applicable terms.
