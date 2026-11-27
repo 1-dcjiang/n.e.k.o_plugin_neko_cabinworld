@@ -12,3 +12,7 @@
 - `archive/`：尚未归类的历史附件。
 
 运行时素材只从 `static/assets/` 读取；这里的图片不会自动成为游戏贴图。
+
+除第三方组件外，本目录素材的著作权归 `miaoluoxue` 所有，并按 Apache-2.0
+授权。完整范围见
+[`../docs/ASSET-RIGHTS.md`](../docs/ASSET-RIGHTS.md)。

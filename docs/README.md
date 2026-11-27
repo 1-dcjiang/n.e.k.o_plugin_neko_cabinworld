@@ -1,11 +1,12 @@
 # 文档索引
 
 > 当前开发进度：V2-only，旧运行入口已完全删除；家具实验源文件不进入仓库。
-> 最近验证为 48 tests passed，Ruff、V2 JavaScript 语法检查和差异检查通过。
+> 最近验证为 49 tests passed，Ruff、V2 JavaScript 语法检查和差异检查通过。
 
 ## 使用与运行
 
 - [项目 README](../README.md)
+- [素材权属与许可](./ASSET-RIGHTS.md)
 - [本地独立调试](./STANDALONE.md)
 - [使用指南](./ui/guide.md)
 - [宿主接入与权限](./HOST-INTEGRATION.md)
@@ -21,6 +22,7 @@
 - [素材提示词](./ASSET-PROMPTS.md)
 - [图片归档](./images/README.md)
 - [开发素材源](../art-source/README.md)
+- [第三方许可](../THIRD-PARTY-NOTICES.md)
 
 ## 运行边界
 

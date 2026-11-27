@@ -120,6 +120,7 @@ Python 后端状态为准。`node --check` 仅做 JavaScript 语法检查，不�
 完整文档入口：
 
 - [文档索引](./docs/README.md)
+- [素材权属与许可](./docs/ASSET-RIGHTS.md)
 - [V2 开发状态](./docs/ASSET-PROGRESS.md)
 - [V2 进度](./docs/V2-PROGRESS.md)
 - [玩法设想与后续路线](./docs/DESIGN-NOTES.md)
@@ -175,3 +176,12 @@ python -m plugin.neko_plugin_cli check .
 ```
 
 `data/config/game.json` 是实际运行配置；`config.example.toml` 只记录字段，不参与运行。
+
+## 版权与许可
+
+项目代码、角色设定、房间与家具素材、UI 源图和展示图的著作权归
+`miaoluoxue` 所有，并按 Apache License 2.0 开源。分发时必须保留
+[`LICENSE`](./LICENSE) 和 [`NOTICE`](./NOTICE)。
+
+项目中保留的第三方库继续适用各自许可，详见
+[`THIRD-PARTY-NOTICES.md`](./THIRD-PARTY-NOTICES.md) 与 `static/vendor/` 内的许可证文件。

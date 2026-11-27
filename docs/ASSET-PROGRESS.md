@@ -70,6 +70,11 @@ Git。
 - `art-source/furniture/five-view/`：15 张卧室、客厅、书房、阳台和家电五视图设计稿，
   只作为后续建模源，不进入运行时。
 
+角色、房间、家具、UI 和开发素材的著作权归 `miaoluoxue` 所有，项目原创内容按
+Apache-2.0 授权；第三方组件继续使用各自许可，详见
+[`ASSET-RIGHTS.md`](./ASSET-RIGHTS.md) 和
+[`../THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md)。
+
 ## 验收记录
 
 - 48 件家具在房间边界内，互不重叠。
@@ -79,7 +84,7 @@ Git。
 - 卧床上步、沙发入座、宠物猫互动和微波炉台面互动均完成浏览器实测。
 - 六间房在 1280×720 使用独立机位完成门位、落点与遮挡检查。
 - 独立家具、家电五视图已按卧室、客厅、书房、阳台分组归档。
-- `pytest` 48 passed，Ruff、V2 JavaScript 语法检查和 `git diff --check` 通过。
+- `pytest` 49 passed，Ruff、V2 JavaScript 语法检查和 `git diff --check` 通过。
 
 最终总览：
 

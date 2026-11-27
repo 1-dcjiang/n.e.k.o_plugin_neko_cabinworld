@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import tomllib
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -22,8 +23,10 @@ FORBIDDEN = (
 def markdown_files() -> list[Path]:
     return [
         ROOT / "README.md",
+        ROOT / "THIRD-PARTY-NOTICES.md",
         *sorted((ROOT / "docs").rglob("*.md")),
         *sorted((ROOT / "art-source").rglob("*.md")),
+        ROOT / "static" / "assets" / "README.md",
     ]
 
 
@@ -77,3 +80,22 @@ def test_furniture_five_view_sources_are_categorized():
     assert len(files) == 15
     assert all(path.stem.replace("-", "").isalpha() for path in files)
     assert (root / "README.md").is_file()
+
+
+def test_project_and_third_party_licenses_are_complete():
+    license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+    notice = (ROOT / "NOTICE").read_text(encoding="utf-8")
+    rights = (ROOT / "docs" / "ASSET-RIGHTS.md").read_text(encoding="utf-8")
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    manifest = tomllib.loads((ROOT / "plugin.toml").read_text(encoding="utf-8"))
+
+    assert "Apache License" in license_text
+    assert "Copyright 2026 miaoluoxue" in license_text
+    assert "Copyright 2026 miaoluoxue" in notice
+    assert "著作权归 **miaoluoxue** 所有" in rights
+    assert project["project"]["license"] == "Apache-2.0"
+    assert project["project"]["authors"] == [{"name": "miaoluoxue"}]
+    assert manifest["plugin"]["author"]["name"] == "miaoluoxue"
+    assert (ROOT / "THIRD-PARTY-NOTICES.md").is_file()
+    assert (ROOT / "static" / "vendor" / "three" / "LICENSE.txt").is_file()
+    assert (ROOT / "static" / "vendor" / "furniture" / "LICENSE.txt").is_file()
