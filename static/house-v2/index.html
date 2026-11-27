@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ede3d8" />
+    <title>猫娘小屋 · 全屋</title>
+    <link rel="stylesheet" href="./styles.css?v=own-house-1" />
+  </head>
+  <body>
+    <canvas id="scene" aria-label="猫娘小屋连续全屋场景"></canvas>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark">⌂</span>
+        <div>
+          <strong>猫娘小屋</strong>
+          <small>WHOLE HOME · LIVE LAYOUT</small>
+        </div>
+      </div>
+      <nav class="room-nav" aria-label="房间">
+        <button type="button" data-room="overview" class="active">整屋</button>
+        <button type="button" data-room="home">玄关</button>
+        <button type="button" data-room="living">客厅</button>
+        <button type="button" data-room="bedroom">卧室</button>
+        <button type="button" data-room="kitchen">厨房</button>
+        <button type="button" data-room="bathroom">卫生间</button>
+        <button type="button" data-room="balcony">阳台</button>
+      </nav>
+      <div class="top-actions">
+        <button id="furniture-toggle" type="button" class="chip">显示家具</button>
+        <button id="layout-toggle" type="button" class="chip">布置</button>
+        <button id="light-toggle" type="button" class="chip">☀ 白天</button>
+        <button id="focus-cat" type="button" class="chip">回到猫娘</button>
+        <button id="camera-toggle" type="button" class="chip">进入客厅</button>
+      </div>
+    </header>
+
+    <aside class="room-panel">
+      <span class="eyebrow">CURRENT SPACE</span>
+      <h1 id="room-name">整屋</h1>
+      <p id="room-note">拖动旋转，滚轮缩放；点击地面让猫娘沿门走过去。</p>
+      <div class="legend">
+        <span><i></i> 先走到实体旁，再出现生活动作</span>
+        <span>家具、墙体和猫娘共享真实空间深度</span>
+      </div>
+    </aside>
+
+    <div class="hint">
+      <strong id="hover-name">整屋总览</strong>
+      <span>左键拖拽旋转 · 滚轮缩放 · 点击地面行走 · 点击家具互动</span>
+    </div>
+
+    <div id="world-bubble" class="world-bubble" role="status"></div>
+    <div id="toast" class="toast" role="status"></div>
+
+    <section id="object-actions" class="object-actions" hidden aria-label="家具互动">
+      <div class="action-head">
+        <div>
+          <span class="eyebrow">BESIDE THE FURNITURE</span>
+          <h2 id="object-action-title">选择动作</h2>
+          <p id="object-action-meta"></p>
+        </div>
+        <button id="close-actions" type="button" class="icon-button" title="关闭">×</button>
+      </div>
+      <div id="action-list" class="action-list"></div>
+    </section>
+
+    <section id="layout-tools" class="layout-tools" hidden aria-label="家具布置工具">
+      <div>
+        <span class="eyebrow">LAYOUT MODE</span>
+        <strong id="layout-selection">选择家具</strong>
+      </div>
+      <button id="rotate-item" type="button">旋转 90°</button>
+      <button id="reset-item" type="button">恢复单件</button>
+      <button id="reset-room" type="button">恢复当前房间</button>
+      <span class="layout-tip">拖动家具调整位置，Esc 完成</span>
+    </section>
+
+    <div id="loading" class="loading">
+      <div class="loader-orb"></div>
+      <strong>正在打开整间住宅</strong>
+      <span>载入墙面、门洞、家具和真实碰撞…</span>
+    </div>
+
+      <script type="module" src="./main.js?v=house-post-21"></script>
+  </body>
+</html>

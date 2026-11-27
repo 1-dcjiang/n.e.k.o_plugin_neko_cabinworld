@@ -12,10 +12,14 @@ exclude_dirs = [
     ".pytest_cache",
     ".ruff_cache",
     "__pycache__",
+    "docs",
+    "tools",
+    "art-source",
 ]
 exclude_files = [
     ".gitignore",
     "ruff.toml",
     "pyproject.toml",
     "README.md",
+    "start-dev.bat",
 ]

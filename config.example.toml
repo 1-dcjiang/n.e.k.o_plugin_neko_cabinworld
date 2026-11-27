@@ -4,3 +4,5 @@
 daily_allowance = 20
 wallet_cap = 160
 bag_slots = 12
+autonomy_enabled = true
+autonomy_interval_s = 30

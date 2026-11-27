@@ -19,3 +19,4 @@ store.db
 coverage.xml
 .env
 .DS_Store
+data/dev-saves/

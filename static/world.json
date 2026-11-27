@@ -1,20 +1,2026 @@
 {
-  "version": 2,
+  "version": 3,
   "title": "猫娘小屋世界",
+  "world_map": {
+    "width": 960,
+    "height": 540,
+    "nodes": [
+      {
+        "id": "home",
+        "name": "猫娘小屋",
+        "x": 170,
+        "y": 330,
+        "icon": "⌂"
+      },
+      {
+        "id": "park",
+        "name": "小屋旁公园",
+        "x": 390,
+        "y": 310,
+        "icon": "♧"
+      },
+      {
+        "id": "shop",
+        "name": "公园小卖部",
+        "x": 575,
+        "y": 235,
+        "icon": "▦"
+      },
+      {
+        "id": "onsen",
+        "name": "汤屋",
+        "x": 760,
+        "y": 150,
+        "icon": "♨"
+      },
+      {
+        "id": "arcade",
+        "name": "星光电玩城",
+        "x": 665,
+        "y": 405,
+        "icon": "★"
+      },
+      {
+        "id": "restaurant",
+        "name": "公园餐厅",
+        "x": 470,
+        "y": 455,
+        "icon": "♨"
+      }
+    ],
+    "edges": [
+      {
+        "from": "home",
+        "to": "park",
+        "distance": 220
+      },
+      {
+        "from": "park",
+        "to": "shop",
+        "distance": 190
+      },
+      {
+        "from": "shop",
+        "to": "onsen",
+        "distance": 190
+      },
+      {
+        "from": "park",
+        "to": "arcade",
+        "distance": 260
+      },
+      {
+        "from": "park",
+        "to": "restaurant",
+        "distance": 180
+      }
+    ]
+  },
   "rooms": [
     {
       "id": "home",
-      "name": "猫娘的小屋",
-      "subtitle": "暖木、软垫和一盏不会催你的灯",
+      "name": "玄关",
+      "subtitle": "换鞋凳、暖灯和通往客厅的木门",
       "theme": "home",
+      "context": "house",
+      "house_role": "entry",
+      "topdown": true,
       "objects": [
-        {"id":"cat_bed","name":"猫娘床","icon":"🛏","x":145,"y":260,"uses":[{"id":"nap","label":"午睡","duration":6,"stats":{"energy":18,"calm":7}}]},
-        {"id":"fish_tank","name":"小鱼缸","icon":"🐟","x":285,"y":255,"uses":[{"id":"watch","label":"看鱼","duration":4,"stats":{"joy":5,"calm":6}}]},
-        {"id":"desk","name":"书桌","icon":"✎","x":425,"y":250,"uses":[{"id":"journal","label":"写日记","duration":5,"stats":{"calm":5,"joy":3}}]},
-        {"id":"bookshelf","name":"书架","icon":"▥","x":555,"y":245,"uses":[{"id":"read","label":"读一会儿书","duration":5,"stats":{"calm":7,"joy":3}}]},
-        {"id":"sofa","name":"懒人沙发","icon":"◡","x":690,"y":280,"uses":[{"id":"sink","label":"陷进去","duration":5,"stats":{"energy":7,"calm":8}}]},
-        {"id":"plant","name":"小盆栽","icon":"♧","x":800,"y":255,"uses":[{"id":"water","label":"浇水","duration":3,"stats":{"joy":5,"calm":3}}]},
-        {"id":"door_park","name":"去公园","icon":"→","x":900,"y":355,"portal":"park"}
+        {
+          "id": "shoe_cabinet",
+          "name": "换鞋凳与鞋柜",
+          "icon": "▤",
+          "x": 160,
+          "y": 445,
+          "uses": [
+            {
+              "id": "organize",
+              "label": "整理鞋子",
+              "duration": 4,
+              "stats": {
+                "calm": 4,
+                "joy": 2
+              }
+            },
+            {
+              "id": "choose",
+              "label": "挑一双今天想穿的鞋",
+              "duration": 3,
+              "stats": {
+                "joy": 4
+              }
+            }
+          ],
+          "collision": {
+            "width": 155,
+            "height": 95,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "coat_rack",
+          "name": "衣帽架",
+          "icon": "♧",
+          "x": 340,
+          "y": 440,
+          "uses": [
+            {
+              "id": "hang",
+              "label": "挂好外套",
+              "duration": 3,
+              "stats": {
+                "calm": 3
+              }
+            },
+            {
+              "id": "scarf",
+              "label": "整理围巾",
+              "duration": 3,
+              "stats": {
+                "warmth": 5,
+                "joy": 2
+              }
+            }
+          ],
+          "collision": {
+            "width": 70,
+            "height": 130,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "entry_mirror",
+          "name": "出门前的小镜子",
+          "icon": "▯",
+          "x": 520,
+          "y": 445,
+          "uses": [
+            {
+              "id": "check",
+              "label": "照照有没有戴好发夹",
+              "duration": 3,
+              "stats": {
+                "joy": 4
+              }
+            },
+            {
+              "id": "fix",
+              "label": "理一理刘海",
+              "duration": 3,
+              "stats": {
+                "calm": 2,
+                "joy": 3
+              }
+            }
+          ],
+          "collision": {
+            "width": 70,
+            "height": 140,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "umbrella_stand",
+          "name": "雨伞篮",
+          "icon": "☂",
+          "x": 700,
+          "y": 455,
+          "uses": [
+            {
+              "id": "umbrella",
+              "label": "看看今天要不要带伞",
+              "duration": 2,
+              "stats": {
+                "calm": 2
+              }
+            },
+            {
+              "id": "dry",
+              "label": "把伞晾干",
+              "duration": 3,
+              "stats": {
+                "calm": 2
+              }
+            }
+          ],
+          "collision": {
+            "width": 62,
+            "height": 80,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "entry_bench",
+          "name": "软垫换鞋凳",
+          "icon": "◡",
+          "x": 820,
+          "y": 455,
+          "uses": [
+            {
+              "id": "sit",
+              "label": "坐着换鞋",
+              "duration": 3,
+              "stats": {
+                "energy": 3,
+                "calm": 2
+              }
+            },
+            {
+              "id": "wait",
+              "label": "坐在门口等你",
+              "duration": 4,
+              "stats": {
+                "joy": 4,
+                "calm": 3
+              }
+            }
+          ],
+          "collision": {
+            "width": 135,
+            "height": 65,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "door_living",
+          "name": "去客厅",
+          "icon": "→",
+          "x": 110,
+          "y": 355,
+          "to_room": "living",
+          "arrival": {
+            "x": 92,
+            "y": 450,
+            "facing": "right"
+          },
+          "collision": {
+            "width": 58,
+            "height": 88
+          }
+        },
+        {
+          "id": "door_park",
+          "name": "出门去公园",
+          "icon": "↗",
+          "x": 900,
+          "y": 355,
+          "portal": "park",
+          "facing": "right",
+          "collision": {
+            "width": 58,
+            "height": 92
+          }
+        }
+      ]
+    },
+    {
+      "id": "living",
+      "name": "客厅",
+      "subtitle": "住宅中枢：沙发、茶几、书架和通往每个房间的门",
+      "theme": "living",
+      "context": "house",
+      "house_role": "hub",
+      "topdown": true,
+      "objects": [
+        {
+          "id": "sofa",
+          "name": "云朵沙发",
+          "icon": "◡",
+          "x": 225,
+          "y": 440,
+          "uses": [
+            {
+              "id": "sink",
+              "label": "陷进沙发",
+              "duration": 5,
+              "stats": {
+                "energy": 7,
+                "calm": 8
+              }
+            },
+            {
+              "id": "hug",
+              "label": "抱着靠垫",
+              "duration": 3,
+              "stats": {
+                "warmth": 6,
+                "calm": 3
+              }
+            }
+          ],
+          "collision": {
+            "width": 210,
+            "height": 120,
+            "anchor": "bottom"
+          },
+          "interaction_range": 88
+        },
+        {
+          "id": "tea_table",
+          "name": "矮茶几",
+          "icon": "▤",
+          "x": 405,
+          "y": 455,
+          "uses": [
+            {
+              "id": "tea",
+              "label": "泡一杯茶",
+              "duration": 4,
+              "stats": {
+                "warmth": 9,
+                "calm": 6,
+                "hydration": 8
+              }
+            },
+            {
+              "id": "aroma",
+              "label": "闻闻茶香",
+              "duration": 2,
+              "stats": {
+                "calm": 4,
+                "warmth": 3
+              }
+            }
+          ],
+          "collision": {
+            "width": 150,
+            "height": 82,
+            "anchor": "bottom"
+          },
+          "interaction_range": 88
+        },
+        {
+          "id": "bookshelf",
+          "name": "共用书架",
+          "icon": "▥",
+          "x": 560,
+          "y": 390,
+          "uses": [
+            {
+              "id": "read",
+              "label": "读一会儿书",
+              "duration": 5,
+              "stats": {
+                "calm": 7,
+                "joy": 3
+              }
+            },
+            {
+              "id": "browse",
+              "label": "翻翻画册",
+              "duration": 4,
+              "stats": {
+                "joy": 5,
+                "calm": 3
+              }
+            }
+          ],
+          "collision": {
+            "width": 120,
+            "height": 180,
+            "anchor": "bottom"
+          },
+          "interaction_range": 88
+        },
+        {
+          "id": "record_player",
+          "name": "旧唱片机",
+          "icon": "◉",
+          "x": 840,
+          "y": 420,
+          "uses": [
+            {
+              "id": "listen",
+              "label": "听一会儿歌",
+              "duration": 5,
+              "stats": {
+                "joy": 7,
+                "calm": 6
+              }
+            },
+            {
+              "id": "hum",
+              "label": "跟着哼歌",
+              "duration": 4,
+              "stats": {
+                "joy": 6,
+                "energy": -1
+              }
+            }
+          ],
+          "collision": {
+            "width": 170,
+            "height": 100,
+            "anchor": "bottom"
+          },
+          "interaction_range": 88
+        },
+        {
+          "id": "fish_tank",
+          "name": "客厅小鱼缸",
+          "icon": "🐟",
+          "x": 650,
+          "y": 390,
+          "uses": [
+            {
+              "id": "watch",
+              "label": "看鱼",
+              "duration": 4,
+              "stats": {
+                "joy": 5,
+                "calm": 6
+              }
+            },
+            {
+              "id": "feed",
+              "label": "喂鱼",
+              "duration": 3,
+              "stats": {
+                "joy": 5,
+                "calm": 2
+              }
+            }
+          ],
+          "collision": {
+            "width": 130,
+            "height": 140,
+            "anchor": "bottom"
+          },
+          "interaction_range": 88
+        },
+        {
+          "id": "soft_rug",
+          "name": "绒绒地毯",
+          "icon": "▱",
+          "x": 300,
+          "y": 470,
+          "uses": [
+            {
+              "id": "roll",
+              "label": "在地毯上打滚",
+              "duration": 4,
+              "stats": {
+                "joy": 7,
+                "calm": 3
+              }
+            },
+            {
+              "id": "stretch",
+              "label": "伸个懒腰",
+              "duration": 3,
+              "stats": {
+                "energy": 5,
+                "joy": 2
+              }
+            }
+          ],
+          "collision": {
+            "width": 230,
+            "height": 70,
+            "anchor": "bottom"
+          },
+          "interaction_range": 88
+        },
+        {
+          "id": "living_tv",
+          "name": "小电视",
+          "icon": "▣",
+          "x": 720,
+          "y": 388,
+          "uses": [
+            {
+              "id": "watch",
+              "label": "看一会儿节目",
+              "duration": 5,
+              "stats": {
+                "joy": 6,
+                "calm": 5
+              }
+            },
+            {
+              "id": "music",
+              "label": "跟着音乐摇尾巴",
+              "duration": 4,
+              "stats": {
+                "joy": 6,
+                "energy": -1
+              }
+            }
+          ],
+          "collision": {
+            "width": 190,
+            "height": 110,
+            "anchor": "bottom"
+          },
+          "interaction_range": 88
+        },
+        {
+          "id": "floor_lamp",
+          "name": "暖光落地灯",
+          "icon": "◉",
+          "x": 105,
+          "y": 430,
+          "collision": {
+            "width": 48,
+            "height": 170,
+            "anchor": "bottom"
+          },
+          "uses": [
+            {
+              "id": "light",
+              "label": "开一盏暖灯",
+              "duration": 3,
+              "stats": {
+                "warmth": 6,
+                "calm": 4
+              }
+            },
+            {
+              "id": "read",
+              "label": "在灯下看一会儿书",
+              "duration": 5,
+              "stats": {
+                "calm": 7,
+                "joy": 2
+              }
+            }
+          ],
+          "interaction_range": 88
+        },
+        {
+          "id": "living_plant",
+          "name": "客厅绿植",
+          "icon": "♧",
+          "x": 110,
+          "y": 455,
+          "collision": {
+            "width": 58,
+            "height": 80,
+            "anchor": "bottom"
+          },
+          "uses": [
+            {
+              "id": "water",
+              "label": "浇水",
+              "duration": 3,
+              "stats": {
+                "joy": 5,
+                "calm": 3
+              }
+            },
+            {
+              "id": "leaves",
+              "label": "擦擦叶子",
+              "duration": 3,
+              "stats": {
+                "calm": 4,
+                "joy": 2
+              }
+            }
+          ],
+          "interaction_range": 88
+        },
+        {
+          "id": "floor_cushion",
+          "name": "南瓜软垫",
+          "icon": "◡",
+          "x": 500,
+          "y": 465,
+          "collision": {
+            "width": 90,
+            "height": 52,
+            "anchor": "bottom"
+          },
+          "uses": [
+            {
+              "id": "sit",
+              "label": "抱着软垫坐下",
+              "duration": 4,
+              "stats": {
+                "energy": 5,
+                "calm": 6
+              }
+            },
+            {
+              "id": "hug",
+              "label": "揉一揉软垫",
+              "duration": 3,
+              "stats": {
+                "joy": 5,
+                "warmth": 3
+              }
+            }
+          ],
+          "interaction_range": 88
+        },
+        {
+          "id": "air_purifier",
+          "name": "窗边空气净化器",
+          "icon": "◌",
+          "x": 770,
+          "y": 430,
+          "uses": [
+            {
+              "id": "purify",
+              "label": "让屋子里的空气轻轻转起来",
+              "duration": 4,
+              "stats": {
+                "calm": 7,
+                "energy": 2
+              }
+            },
+            {
+              "id": "quiet",
+              "label": "听一会儿低低的送风声",
+              "duration": 4,
+              "stats": {
+                "calm": 8
+              }
+            }
+          ],
+          "collision": {
+            "width": 68,
+            "height": 116,
+            "anchor": "bottom"
+          },
+          "approach_offset": {
+            "x": -58,
+            "y": 44
+          },
+          "interaction_range": 88,
+          "activity_effect": "air",
+          "contact_shadow": true
+        },
+        {
+          "id": "robot_vacuum",
+          "name": "扫地机器人",
+          "icon": "◍",
+          "x": 576,
+          "y": 450,
+          "uses": [
+            {
+              "id": "clean",
+              "label": "让它把地板扫一圈",
+              "duration": 5,
+              "stats": {
+                "calm": 5,
+                "joy": 3
+              }
+            },
+            {
+              "id": "dock",
+              "label": "送它回充电座",
+              "duration": 3,
+              "stats": {
+                "calm": 3
+              }
+            }
+          ],
+          "collision": {
+            "width": 72,
+            "height": 34,
+            "anchor": "bottom"
+          },
+          "approach_offset": {
+            "x": 0,
+            "y": 52
+          },
+          "interaction_range": 88,
+          "activity_effect": "sweep",
+          "contact_shadow": true
+        },
+        {
+          "id": "door_entry",
+          "name": "回玄关",
+          "icon": "←",
+          "x": 42,
+          "y": 355,
+          "to_room": "home",
+          "arrival": {
+            "x": 820,
+            "y": 450,
+            "facing": "left"
+          },
+          "collision": {
+            "width": 58,
+            "height": 88
+          }
+        },
+        {
+          "id": "door_bedroom",
+          "name": "卧室",
+          "icon": "→",
+          "x": 210,
+          "y": 355,
+          "to_room": "bedroom",
+          "arrival": {
+            "x": 480,
+            "y": 450,
+            "facing": "up"
+          },
+          "collision": {
+            "width": 58,
+            "height": 88
+          }
+        },
+        {
+          "id": "door_kitchen",
+          "name": "厨房",
+          "icon": "→",
+          "x": 425,
+          "y": 355,
+          "to_room": "kitchen",
+          "arrival": {
+            "x": 480,
+            "y": 450,
+            "facing": "up"
+          },
+          "collision": {
+            "width": 58,
+            "height": 88
+          }
+        },
+        {
+          "id": "door_bathroom",
+          "name": "卫生间",
+          "icon": "→",
+          "x": 650,
+          "y": 355,
+          "to_room": "bathroom",
+          "arrival": {
+            "x": 480,
+            "y": 450,
+            "facing": "up"
+          },
+          "collision": {
+            "width": 58,
+            "height": 88
+          }
+        },
+        {
+          "id": "door_balcony",
+          "name": "阳台",
+          "icon": "→",
+          "x": 900,
+          "y": 355,
+          "to_room": "balcony",
+          "arrival": {
+            "x": 100,
+            "y": 450,
+            "facing": "right"
+          },
+          "collision": {
+            "width": 58,
+            "height": 88
+          }
+        }
+      ]
+    },
+    {
+      "id": "bedroom",
+      "name": "卧室",
+      "subtitle": "床、衣柜、梳妆台和只属于彼此的安静角落",
+      "theme": "bedroom",
+      "context": "house",
+      "house_role": "rest",
+      "topdown": true,
+      "objects": [
+        {
+          "id": "cat_bed",
+          "name": "猫娘床",
+          "icon": "🛏",
+          "x": 190,
+          "y": 442,
+          "uses": [
+            {
+              "id": "nap",
+              "label": "午睡",
+              "duration": 6,
+              "stats": {
+                "energy": 18,
+                "calm": 7
+              }
+            },
+            {
+              "id": "lounge",
+              "label": "赖一会儿床",
+              "duration": 3,
+              "stats": {
+                "energy": 5,
+                "calm": 4
+              }
+            }
+          ],
+          "collision": {
+            "width": 190,
+            "height": 105,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "wardrobe",
+          "name": "双人衣柜",
+          "icon": "▥",
+          "x": 415,
+          "y": 438,
+          "uses": [
+            {
+              "id": "choose",
+              "label": "挑今天想穿的衣服",
+              "duration": 4,
+              "stats": {
+                "joy": 5
+              }
+            },
+            {
+              "id": "fold",
+              "label": "把衣服叠整齐",
+              "duration": 4,
+              "stats": {
+                "calm": 6,
+                "joy": 2
+              }
+            }
+          ],
+          "collision": {
+            "width": 125,
+            "height": 175,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "mirror",
+          "name": "梳妆镜",
+          "icon": "▯",
+          "x": 585,
+          "y": 448,
+          "uses": [
+            {
+              "id": "pose",
+              "label": "试戴猫耳发夹",
+              "duration": 3,
+              "stats": {
+                "joy": 5,
+                "warmth": 2
+              }
+            },
+            {
+              "id": "groom",
+              "label": "整理头发",
+              "duration": 3,
+              "stats": {
+                "joy": 3,
+                "calm": 3
+              }
+            }
+          ],
+          "collision": {
+            "width": 70,
+            "height": 145,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "desk",
+          "name": "卧室书桌",
+          "icon": "✎",
+          "x": 735,
+          "y": 440,
+          "uses": [
+            {
+              "id": "journal",
+              "label": "写日记",
+              "duration": 5,
+              "stats": {
+                "calm": 5,
+                "joy": 3
+              }
+            },
+            {
+              "id": "letter",
+              "label": "写一张便签",
+              "duration": 4,
+              "stats": {
+                "joy": 4,
+                "calm": 4
+              }
+            }
+          ],
+          "collision": {
+            "width": 160,
+            "height": 90,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "table_lamp",
+          "name": "书桌小台灯",
+          "icon": "◉",
+          "x": 778,
+          "y": 402,
+          "uses": [
+            {
+              "id": "light",
+              "label": "把台灯轻轻拧亮",
+              "duration": 3,
+              "stats": {
+                "warmth": 5,
+                "calm": 5
+              }
+            },
+            {
+              "id": "read",
+              "label": "在暖光下读两页书",
+              "duration": 5,
+              "stats": {
+                "calm": 7,
+                "joy": 2
+              }
+            }
+          ],
+          "collision": {
+            "width": 44,
+            "height": 56,
+            "anchor": "bottom"
+          },
+          "depth_bias": 70,
+          "approach_offset": {
+            "x": 0,
+            "y": 126
+          },
+          "interaction_range": 86,
+          "activity_effect": "glow",
+          "contact_shadow": true
+        },
+        {
+          "id": "yarn_basket",
+          "name": "毛线篮",
+          "icon": "◎",
+          "x": 850,
+          "y": 452,
+          "uses": [
+            {
+              "id": "sort",
+              "label": "整理毛线",
+              "duration": 4,
+              "stats": {
+                "calm": 6,
+                "joy": 4
+              }
+            },
+            {
+              "id": "wind",
+              "label": "绕一团线",
+              "duration": 4,
+              "stats": {
+                "calm": 4,
+                "joy": 2
+              }
+            }
+          ],
+          "collision": {
+            "width": 75,
+            "height": 80,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "humidifier",
+          "name": "床尾加湿器",
+          "icon": "◌",
+          "x": 680,
+          "y": 440,
+          "uses": [
+            {
+              "id": "mist",
+              "label": "给房间添一点湿润",
+              "duration": 4,
+              "stats": {
+                "hydration": 5,
+                "calm": 6
+              }
+            },
+            {
+              "id": "breathe",
+              "label": "听着水雾声发会儿呆",
+              "duration": 4,
+              "stats": {
+                "calm": 8,
+                "joy": 2
+              }
+            }
+          ],
+          "collision": {
+            "width": 58,
+            "height": 92,
+            "anchor": "bottom"
+          },
+          "approach_offset": {
+            "x": 0,
+            "y": 48
+          },
+          "interaction_range": 86,
+          "activity_effect": "mist",
+          "contact_shadow": true
+        },
+        {
+          "id": "private_keepsake_box",
+          "name": "纪念小盒",
+          "icon": "✦",
+          "x": 610,
+          "y": 466,
+          "uses": [
+            {
+              "id": "open",
+              "label": "翻看共同收藏",
+              "duration": 4,
+              "stats": {
+                "joy": 6,
+                "calm": 4
+              }
+            },
+            {
+              "id": "organize",
+              "label": "整理纪念物",
+              "duration": 3,
+              "stats": {
+                "calm": 4
+              }
+            }
+          ],
+          "collision": {
+            "width": 72,
+            "height": 52,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "door_living",
+          "name": "回客厅",
+          "icon": "←",
+          "x": 70,
+          "y": 355,
+          "to_room": "living",
+          "arrival": {
+            "x": 500,
+            "y": 450,
+            "facing": "down"
+          },
+          "collision": {
+            "width": 58,
+            "height": 88
+          }
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "name": "厨房",
+      "subtitle": "冰箱轻声运转，灶台、热饭和小家电把日常煮得暖烘烘",
+      "theme": "kitchen",
+      "context": "house",
+      "house_role": "cook",
+      "topdown": true,
+      "objects": [
+        {
+          "id": "fridge",
+          "name": "双门冰箱",
+          "icon": "▣",
+          "x": 110,
+          "y": 435,
+          "uses": [
+            {
+              "id": "open",
+              "label": "看看冰箱里有什么",
+              "duration": 3,
+              "stats": {
+                "calm": 2
+              }
+            },
+            {
+              "id": "cold",
+              "label": "吹一会儿冷气",
+              "duration": 2,
+              "stats": {
+                "warmth": -3,
+                "joy": 2
+              }
+            }
+          ],
+          "collision": {
+            "width": 100,
+            "height": 170,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "kitchen_counter",
+          "name": "料理台",
+          "icon": "▦",
+          "x": 320,
+          "y": 440,
+          "uses": [
+            {
+              "id": "prep",
+              "label": "洗菜备菜",
+              "duration": 5,
+              "stats": {
+                "energy": -2,
+                "calm": 4
+              }
+            },
+            {
+              "id": "arrange",
+              "label": "把餐具摆整齐",
+              "duration": 3,
+              "stats": {
+                "calm": 4,
+                "joy": 2
+              }
+            }
+          ],
+          "collision": {
+            "width": 180,
+            "height": 85,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "microwave",
+          "name": "料理台上的微波炉",
+          "icon": "▣",
+          "x": 245,
+          "y": 350,
+          "uses": [
+            {
+              "id": "warm_snack",
+              "label": "热一份小点心",
+              "duration": 4,
+              "stats": {
+                "satiety": 8,
+                "warmth": 5,
+                "joy": 2
+              }
+            },
+            {
+              "id": "warm_milk",
+              "label": "温一杯牛奶",
+              "duration": 3,
+              "stats": {
+                "hydration": 8,
+                "warmth": 7,
+                "calm": 3
+              }
+            }
+          ],
+          "collision": {
+            "width": 78,
+            "height": 48,
+            "anchor": "bottom"
+          },
+          "depth_bias": 105,
+          "approach_offset": {
+            "x": 0,
+            "y": 135
+          },
+          "interaction_range": 86,
+          "activity_effect": "steam",
+          "contact_shadow": true
+        },
+        {
+          "id": "rice_cooker",
+          "name": "电饭煲",
+          "icon": "◉",
+          "x": 315,
+          "y": 360,
+          "uses": [
+            {
+              "id": "cook_rice",
+              "label": "煮一锅软糯米饭",
+              "duration": 5,
+              "stats": {
+                "satiety": 10,
+                "warmth": 4,
+                "joy": 3
+              }
+            },
+            {
+              "id": "keep_warm",
+              "label": "让米饭继续保温",
+              "duration": 3,
+              "stats": {
+                "warmth": 5,
+                "calm": 3
+              }
+            }
+          ],
+          "collision": {
+            "width": 46,
+            "height": 50,
+            "anchor": "bottom"
+          },
+          "depth_bias": 100,
+          "approach_offset": {
+            "x": 0,
+            "y": 128
+          },
+          "interaction_range": 86,
+          "activity_effect": "steam",
+          "contact_shadow": true
+        },
+        {
+          "id": "coffee_machine",
+          "name": "咖啡机",
+          "icon": "◒",
+          "x": 382,
+          "y": 352,
+          "uses": [
+            {
+              "id": "brew",
+              "label": "煮一杯热咖啡",
+              "duration": 4,
+              "stats": {
+                "energy": 8,
+                "warmth": 6,
+                "calm": 2
+              }
+            },
+            {
+              "id": "smell",
+              "label": "闻闻刚磨好的豆香",
+              "duration": 3,
+              "stats": {
+                "calm": 6,
+                "joy": 3
+              }
+            }
+          ],
+          "collision": {
+            "width": 56,
+            "height": 64,
+            "anchor": "bottom"
+          },
+          "depth_bias": 108,
+          "approach_offset": {
+            "x": 0,
+            "y": 136
+          },
+          "interaction_range": 86,
+          "activity_effect": "steam",
+          "contact_shadow": true
+        },
+        {
+          "id": "stove",
+          "name": "小灶台",
+          "icon": "♨",
+          "x": 515,
+          "y": 440,
+          "uses": [
+            {
+              "id": "cook",
+              "label": "煮一锅热汤",
+              "duration": 7,
+              "stats": {
+                "warmth": 10,
+                "joy": 7,
+                "energy": -2
+              }
+            },
+            {
+              "id": "steam",
+              "label": "看锅里的热气",
+              "duration": 3,
+              "stats": {
+                "calm": 4,
+                "warmth": 3
+              }
+            }
+          ],
+          "collision": {
+            "width": 125,
+            "height": 90,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "electric_kettle",
+          "name": "电热水壶",
+          "icon": "◌",
+          "x": 560,
+          "y": 344,
+          "uses": [
+            {
+              "id": "boil",
+              "label": "烧一壶热水",
+              "duration": 4,
+              "stats": {
+                "warmth": 8,
+                "hydration": 5,
+                "calm": 3
+              }
+            },
+            {
+              "id": "make_tea",
+              "label": "给自己泡杯热茶",
+              "duration": 4,
+              "stats": {
+                "warmth": 9,
+                "hydration": 10,
+                "calm": 5
+              }
+            }
+          ],
+          "collision": {
+            "width": 38,
+            "height": 54,
+            "anchor": "bottom"
+          },
+          "depth_bias": 100,
+          "approach_offset": {
+            "x": 0,
+            "y": 150
+          },
+          "interaction_range": 86,
+          "activity_effect": "steam",
+          "contact_shadow": true
+        },
+        {
+          "id": "kitchen_sink",
+          "name": "洗碗池",
+          "icon": "◌",
+          "x": 700,
+          "y": 440,
+          "uses": [
+            {
+              "id": "wash",
+              "label": "把碗洗得亮晶晶",
+              "duration": 5,
+              "stats": {
+                "calm": 5,
+                "energy": -2
+              }
+            },
+            {
+              "id": "rinse",
+              "label": "冲洗蔬菜",
+              "duration": 3,
+              "stats": {
+                "calm": 3
+              }
+            }
+          ],
+          "collision": {
+            "width": 125,
+            "height": 82,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "air_fryer",
+          "name": "餐桌上的空气炸锅",
+          "icon": "◍",
+          "x": 835,
+          "y": 375,
+          "uses": [
+            {
+              "id": "fries",
+              "label": "烤一小篮薯角",
+              "duration": 5,
+              "stats": {
+                "satiety": 12,
+                "joy": 5,
+                "warmth": 3
+              }
+            },
+            {
+              "id": "toast",
+              "label": "把面包烤得脆脆的",
+              "duration": 4,
+              "stats": {
+                "satiety": 8,
+                "joy": 4
+              }
+            }
+          ],
+          "collision": {
+            "width": 52,
+            "height": 60,
+            "anchor": "bottom"
+          },
+          "depth_bias": 95,
+          "approach_offset": {
+            "x": 0,
+            "y": 125
+          },
+          "interaction_range": 86,
+          "activity_effect": "heat",
+          "contact_shadow": true
+        },
+        {
+          "id": "dining_table",
+          "name": "小餐桌",
+          "icon": "▤",
+          "x": 835,
+          "y": 454,
+          "uses": [
+            {
+              "id": "set",
+              "label": "摆好两副餐具",
+              "duration": 4,
+              "stats": {
+                "joy": 6,
+                "warmth": 4
+              }
+            },
+            {
+              "id": "wait",
+              "label": "等你一起吃饭",
+              "duration": 5,
+              "stats": {
+                "joy": 5,
+                "calm": 4
+              }
+            }
+          ],
+          "collision": {
+            "width": 150,
+            "height": 90,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "pantry",
+          "name": "食品储物柜",
+          "icon": "▥",
+          "x": 900,
+          "y": 430,
+          "uses": [
+            {
+              "id": "organize",
+              "label": "整理零食和调料",
+              "duration": 4,
+              "stats": {
+                "calm": 5
+              }
+            },
+            {
+              "id": "snack",
+              "label": "找一小包点心",
+              "duration": 3,
+              "stats": {
+                "satiety": 8,
+                "joy": 3
+              }
+            }
+          ],
+          "collision": {
+            "width": 80,
+            "height": 150,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "door_living",
+          "name": "回客厅",
+          "icon": "←",
+          "x": 55,
+          "y": 355,
+          "to_room": "living",
+          "arrival": {
+            "x": 380,
+            "y": 450,
+            "facing": "down"
+          },
+          "collision": {
+            "width": 58,
+            "height": 88
+          }
+        }
+      ]
+    },
+    {
+      "id": "bathroom",
+      "name": "卫生间",
+      "subtitle": "热水、镜子、洗衣篮和永远拧得很轻的水龙头",
+      "theme": "bathroom",
+      "context": "house",
+      "house_role": "clean",
+      "topdown": true,
+      "objects": [
+        {
+          "id": "bathtub",
+          "name": "小猫浴缸",
+          "icon": "◒",
+          "x": 175,
+          "y": 450,
+          "uses": [
+            {
+              "id": "bathe",
+              "label": "舒舒服服洗澡",
+              "duration": 6,
+              "stats": {
+                "energy": 8,
+                "calm": 8,
+                "warmth": 18
+              }
+            },
+            {
+              "id": "bubbles",
+              "label": "玩一会儿泡泡",
+              "duration": 4,
+              "stats": {
+                "joy": 8,
+                "calm": 3
+              }
+            }
+          ],
+          "collision": {
+            "width": 190,
+            "height": 100,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "bathroom_shower",
+          "name": "淋浴间",
+          "icon": "☂",
+          "x": 365,
+          "y": 442,
+          "uses": [
+            {
+              "id": "shower",
+              "label": "快速冲个澡",
+              "duration": 4,
+              "stats": {
+                "energy": 6,
+                "calm": 4,
+                "warmth": 14
+              }
+            },
+            {
+              "id": "steam",
+              "label": "让水汽暖一会儿",
+              "duration": 3,
+              "stats": {
+                "warmth": 9,
+                "calm": 3
+              }
+            }
+          ],
+          "collision": {
+            "width": 105,
+            "height": 155,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "bathroom_sink",
+          "name": "洗漱台",
+          "icon": "◌",
+          "x": 545,
+          "y": 442,
+          "uses": [
+            {
+              "id": "brush",
+              "label": "刷牙洗脸",
+              "duration": 4,
+              "stats": {
+                "calm": 5,
+                "energy": 2
+              }
+            },
+            {
+              "id": "soap",
+              "label": "用花香香皂洗手",
+              "duration": 3,
+              "stats": {
+                "calm": 4,
+                "warmth": 3
+              }
+            },
+            {
+              "id": "mirror",
+              "label": "照照浴室镜",
+              "duration": 3,
+              "stats": {
+                "joy": 4,
+                "calm": 2
+              }
+            }
+          ],
+          "collision": {
+            "width": 135,
+            "height": 92,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "hair_dryer",
+          "name": "洗漱台上的吹风机",
+          "icon": "◒",
+          "x": 545,
+          "y": 386,
+          "uses": [
+            {
+              "id": "dry_hair",
+              "label": "把长发慢慢吹干",
+              "duration": 5,
+              "stats": {
+                "warmth": 9,
+                "calm": 4,
+                "joy": 2
+              }
+            },
+            {
+              "id": "warm_hands",
+              "label": "对着暖风烘烘手指",
+              "duration": 3,
+              "stats": {
+                "warmth": 6,
+                "calm": 3
+              }
+            }
+          ],
+          "collision": {
+            "width": 44,
+            "height": 34,
+            "anchor": "bottom"
+          },
+          "depth_bias": 80,
+          "approach_offset": {
+            "x": 0,
+            "y": 108
+          },
+          "interaction_range": 86,
+          "activity_effect": "breeze",
+          "contact_shadow": true
+        },
+        {
+          "id": "washing_machine",
+          "name": "洗衣机",
+          "icon": "▧",
+          "x": 740,
+          "y": 452,
+          "uses": [
+            {
+              "id": "laundry",
+              "label": "洗一篮衣服",
+              "duration": 6,
+              "stats": {
+                "calm": 4,
+                "energy": -2
+              }
+            },
+            {
+              "id": "dry",
+              "label": "把洗好的毛巾收起来",
+              "duration": 3,
+              "stats": {
+                "calm": 4
+              }
+            }
+          ],
+          "collision": {
+            "width": 105,
+            "height": 130,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "cleaning_cabinet",
+          "name": "清洁柜",
+          "icon": "▥",
+          "x": 885,
+          "y": 442,
+          "uses": [
+            {
+              "id": "clean",
+              "label": "把卫生间擦得干干净净",
+              "duration": 5,
+              "stats": {
+                "calm": 6,
+                "energy": -2
+              }
+            },
+            {
+              "id": "restock",
+              "label": "补上香皂和纸巾",
+              "duration": 3,
+              "stats": {
+                "calm": 4
+              }
+            }
+          ],
+          "collision": {
+            "width": 68,
+            "height": 120,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "door_living",
+          "name": "回客厅",
+          "icon": "←",
+          "x": 55,
+          "y": 355,
+          "to_room": "living",
+          "arrival": {
+            "x": 570,
+            "y": 450,
+            "facing": "down"
+          },
+          "collision": {
+            "width": 58,
+            "height": 88
+          }
+        }
+      ]
+    },
+    {
+      "id": "balcony",
+      "name": "阳台",
+      "subtitle": "盆栽、晾衣架和能一起看天气的小小户外角落",
+      "theme": "balcony",
+      "context": "house",
+      "house_role": "air",
+      "topdown": true,
+      "objects": [
+        {
+          "id": "flower_box",
+          "name": "窗边花箱",
+          "icon": "✿",
+          "x": 145,
+          "y": 450,
+          "uses": [
+            {
+              "id": "smell",
+              "label": "闻闻阳光里的花香",
+              "duration": 4,
+              "stats": {
+                "joy": 6,
+                "calm": 4
+              }
+            },
+            {
+              "id": "deadhead",
+              "label": "摘掉枯花",
+              "duration": 3,
+              "stats": {
+                "calm": 5
+              }
+            },
+            {
+              "id": "water",
+              "label": "给花箱浇水",
+              "duration": 3,
+              "stats": {
+                "joy": 5,
+                "calm": 3
+              }
+            }
+          ],
+          "collision": {
+            "width": 170,
+            "height": 70,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "drying_rack",
+          "name": "晾衣架",
+          "icon": "⌁",
+          "x": 380,
+          "y": 440,
+          "uses": [
+            {
+              "id": "laundry",
+              "label": "把衣服晾起来",
+              "duration": 4,
+              "stats": {
+                "calm": 4,
+                "joy": 3
+              }
+            },
+            {
+              "id": "check",
+              "label": "摸摸衣服干没干",
+              "duration": 2,
+              "stats": {
+                "calm": 2
+              }
+            }
+          ],
+          "collision": {
+            "width": 165,
+            "height": 120,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "balcony_chair",
+          "name": "藤编小椅",
+          "icon": "◡",
+          "x": 610,
+          "y": 454,
+          "uses": [
+            {
+              "id": "sit",
+              "label": "坐着看云",
+              "duration": 5,
+              "stats": {
+                "calm": 9,
+                "joy": 4
+              }
+            },
+            {
+              "id": "tea",
+              "label": "在阳台喝热茶",
+              "duration": 4,
+              "stats": {
+                "warmth": 8,
+                "calm": 5,
+                "hydration": 7
+              }
+            }
+          ],
+          "collision": {
+            "width": 105,
+            "height": 100,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "home_window",
+          "name": "天气窗",
+          "icon": "◯",
+          "x": 855,
+          "y": 225,
+          "uses": [
+            {
+              "id": "sunlight",
+              "label": "晒一会儿太阳",
+              "duration": 4,
+              "stats": {
+                "warmth": 8,
+                "calm": 4
+              }
+            },
+            {
+              "id": "rain",
+              "label": "贴窗听雨",
+              "duration": 4,
+              "stats": {
+                "calm": 7,
+                "joy": 2
+              }
+            }
+          ],
+          "collision": {
+            "width": 115,
+            "height": 140
+          }
+        },
+        {
+          "id": "watering_can",
+          "name": "浇水壶",
+          "icon": "◌",
+          "x": 245,
+          "y": 470,
+          "uses": [
+            {
+              "id": "fill",
+              "label": "接一壶水",
+              "duration": 2,
+              "stats": {
+                "calm": 2
+              }
+            },
+            {
+              "id": "water_flower",
+              "label": "给每一盆花喝水",
+              "duration": 4,
+              "stats": {
+                "joy": 6,
+                "calm": 3
+              }
+            }
+          ],
+          "collision": {
+            "width": 50,
+            "height": 48,
+            "anchor": "bottom"
+          },
+          "interaction_range": 82
+        },
+        {
+          "id": "cat_tree",
+          "name": "双层猫爬架",
+          "icon": "♧",
+          "x": 820,
+          "y": 448,
+          "interaction_range": 82,
+          "collision": {
+            "width": 95,
+            "height": 175,
+            "anchor": "bottom"
+          },
+          "uses": [
+            {
+              "id": "play",
+              "label": "陪猫猫玩逗猫棒",
+              "duration": 4,
+              "stats": {
+                "joy": 8,
+                "calm": 3
+              }
+            },
+            {
+              "id": "tidy",
+              "label": "整理猫窝",
+              "duration": 3,
+              "stats": {
+                "calm": 4,
+                "joy": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "pet_cat",
+          "name": "趴在猫爬架旁的猫猫",
+          "icon": "猫",
+          "x": 735,
+          "y": 470,
+          "interaction_range": 76,
+          "collision": {
+            "width": 42,
+            "height": 30,
+            "anchor": "bottom"
+          },
+          "uses": [
+            {
+              "id": "pet",
+              "label": "摸摸宠物猫",
+              "duration": 3,
+              "stats": {
+                "joy": 7,
+                "calm": 4
+              }
+            },
+            {
+              "id": "hold",
+              "label": "把它抱到腿上",
+              "duration": 4,
+              "stats": {
+                "warmth": 6,
+                "calm": 5,
+                "joy": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "door_living",
+          "name": "回客厅",
+          "icon": "←",
+          "x": 55,
+          "y": 355,
+          "to_room": "living",
+          "arrival": {
+            "x": 790,
+            "y": 450,
+            "facing": "down"
+          },
+          "collision": {
+            "width": 58,
+            "height": 88
+          }
+        }
       ]
     },
     {
@@ -23,17 +2029,373 @@
       "subtitle": "风吹过草地，河边总有值得停一会儿的事",
       "theme": "park",
       "objects": [
-        {"id":"flowers","name":"花坛","icon":"✿","x":105,"y":330,"uses":[{"id":"smell","label":"闻花","duration":4,"stats":{"joy":7,"calm":4}}]},
-        {"id":"swing","name":"秋千","icon":"⌁","x":245,"y":255,"uses":[{"id":"swing","label":"荡秋千","duration":5,"stats":{"joy":11,"energy":-2}}]},
-        {"id":"bench","name":"木长椅","icon":"▤","x":385,"y":270,"uses":[{"id":"clouds","label":"看云","duration":4,"stats":{"calm":9,"joy":4}}]},
-        {"id":"pier","name":"钓鱼栈桥","icon":"🎣","x":525,"y":315,"uses":[{"id":"fish","label":"钓鱼","duration":7,"stats":{"calm":7,"joy":7,"energy":-2},"outcomes":[{"text":"钓到了一条小鲫鱼","stats":{"joy":12,"calm":7},"wallet":2},{"text":"钓到一团水草","stats":{"joy":3,"calm":6},"wallet":0},{"text":"鱼从钩边溜走了","stats":{"joy":1,"calm":7},"wallet":0}]}]},
-        {"id":"meadow","name":"大草坪","icon":"♧","x":665,"y":285,"uses":[{"id":"kite","label":"放风筝","duration":6,"stats":{"joy":10,"energy":-3}}]},
-        {"id":"river","name":"小河","icon":"≈","x":805,"y":325,"uses":[{"id":"stones","label":"打水漂","duration":4,"stats":{"joy":7,"calm":3}}]},
-        {"id":"door_home","name":"回家","icon":"←","x":45,"y":355,"portal":"home"},
-        {"id":"door_shop","name":"小卖部","icon":"▦","x":175,"y":355,"portal":"shop"},
-        {"id":"door_arcade","name":"电玩城","icon":"★","x":760,"y":355,"portal":"arcade"},
-        {"id":"door_restaurant","name":"餐厅","icon":"♨","x":895,"y":355,"portal":"restaurant"}
-      ]
+        {
+          "id": "flowers",
+          "name": "花坛",
+          "icon": "✿",
+          "x": 105,
+          "y": 330,
+          "uses": [
+            {
+              "id": "smell",
+              "label": "闻花",
+              "duration": 4,
+              "stats": {
+                "joy": 7,
+                "calm": 4
+              }
+            },
+            {
+              "id": "butterfly",
+              "label": "看蝴蝶",
+              "duration": 4,
+              "stats": {
+                "joy": 5,
+                "calm": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "swing",
+          "name": "秋千",
+          "icon": "⌁",
+          "x": 245,
+          "y": 255,
+          "uses": [
+            {
+              "id": "swing",
+              "label": "荡秋千",
+              "duration": 5,
+              "stats": {
+                "joy": 11,
+                "energy": -2
+              }
+            },
+            {
+              "id": "toes",
+              "label": "晃晃脚尖",
+              "duration": 3,
+              "stats": {
+                "joy": 4,
+                "calm": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "bench",
+          "name": "木长椅",
+          "icon": "▤",
+          "x": 385,
+          "y": 270,
+          "uses": [
+            {
+              "id": "clouds",
+              "label": "看云",
+              "duration": 4,
+              "stats": {
+                "calm": 9,
+                "joy": 4
+              }
+            },
+            {
+              "id": "daze",
+              "label": "靠着椅背发呆",
+              "duration": 4,
+              "stats": {
+                "calm": 8,
+                "energy": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "pier",
+          "name": "钓鱼栈桥",
+          "icon": "🎣",
+          "x": 525,
+          "y": 315,
+          "uses": [
+            {
+              "id": "fish",
+              "label": "钓鱼",
+              "duration": 7,
+              "stats": {
+                "calm": 7,
+                "joy": 7,
+                "energy": -2
+              },
+              "outcomes": [
+                {
+                  "text": "钓到了一条小鲫鱼",
+                  "stats": {
+                    "joy": 12,
+                    "calm": 7
+                  },
+                  "wallet": 2
+                },
+                {
+                  "text": "钓到一团水草",
+                  "stats": {
+                    "joy": 3,
+                    "calm": 6
+                  },
+                  "wallet": 0
+                },
+                {
+                  "text": "鱼从钩边溜走了",
+                  "stats": {
+                    "joy": 1,
+                    "calm": 7
+                  },
+                  "wallet": 0
+                }
+              ]
+            },
+            {
+              "id": "water",
+              "label": "看看水面",
+              "duration": 3,
+              "stats": {
+                "calm": 7,
+                "joy": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "meadow",
+          "name": "大草坪",
+          "icon": "♧",
+          "x": 665,
+          "y": 285,
+          "uses": [
+            {
+              "id": "kite",
+              "label": "放风筝",
+              "duration": 6,
+              "stats": {
+                "joy": 10,
+                "energy": -3
+              }
+            },
+            {
+              "id": "lie",
+              "label": "躺在草地上",
+              "duration": 5,
+              "stats": {
+                "calm": 8,
+                "energy": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "river",
+          "name": "小河",
+          "icon": "≈",
+          "x": 805,
+          "y": 325,
+          "uses": [
+            {
+              "id": "stones",
+              "label": "打水漂",
+              "duration": 4,
+              "stats": {
+                "joy": 7,
+                "calm": 3
+              }
+            },
+            {
+              "id": "ducks",
+              "label": "喂鸭子",
+              "duration": 4,
+              "stats": {
+                "joy": 6,
+                "calm": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "big_tree",
+          "name": "老槐树",
+          "icon": "♣",
+          "x": 80,
+          "y": 220,
+          "uses": [
+            {
+              "id": "shade",
+              "label": "在树荫下发呆",
+              "duration": 5,
+              "stats": {
+                "calm": 8,
+                "warmth": -2
+              }
+            },
+            {
+              "id": "leaf",
+              "label": "捡一片叶子",
+              "duration": 3,
+              "stats": {
+                "joy": 4,
+                "calm": 2
+              }
+            },
+            {
+              "id": "rustle",
+              "label": "听树叶沙沙响",
+              "duration": 4,
+              "stats": {
+                "calm": 8,
+                "joy": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "slide",
+          "name": "木滑梯",
+          "icon": "⌄",
+          "x": 335,
+          "y": 210,
+          "uses": [
+            {
+              "id": "slide",
+              "label": "滑下来",
+              "duration": 4,
+              "stats": {
+                "joy": 9,
+                "energy": -1
+              }
+            },
+            {
+              "id": "climb",
+              "label": "爬上梯子",
+              "duration": 3,
+              "stats": {
+                "energy": -2,
+                "joy": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "carousel",
+          "name": "小转马",
+          "icon": "✦",
+          "x": 480,
+          "y": 230,
+          "uses": [
+            {
+              "id": "spin",
+              "label": "转一圈",
+              "duration": 5,
+              "stats": {
+                "joy": 8,
+                "energy": -2
+              }
+            },
+            {
+              "id": "wave",
+              "label": "坐稳挥手",
+              "duration": 3,
+              "stats": {
+                "joy": 4,
+                "calm": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "bridge",
+          "name": "木桥",
+          "icon": "⌒",
+          "x": 610,
+          "y": 330,
+          "uses": [
+            {
+              "id": "look",
+              "label": "趴在桥栏看水",
+              "duration": 4,
+              "stats": {
+                "calm": 8,
+                "joy": 3
+              }
+            },
+            {
+              "id": "fish_spot",
+              "label": "数水里的小鱼",
+              "duration": 4,
+              "stats": {
+                "joy": 4,
+                "calm": 5
+              }
+            }
+          ]
+        },
+        {
+          "id": "riverbank",
+          "name": "芦苇滩",
+          "icon": "♧",
+          "x": 860,
+          "y": 250,
+          "uses": [
+            {
+              "id": "reeds",
+              "label": "听芦苇沙沙响",
+              "duration": 4,
+              "stats": {
+                "calm": 7,
+                "joy": 4
+              }
+            },
+            {
+              "id": "draw",
+              "label": "在沙地上画画",
+              "duration": 4,
+              "stats": {
+                "joy": 6,
+                "calm": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "door_home",
+          "name": "回家",
+          "icon": "←",
+          "x": 45,
+          "y": 355,
+          "portal": "home"
+        },
+        {
+          "id": "door_shop",
+          "name": "小卖部",
+          "icon": "▦",
+          "x": 175,
+          "y": 355,
+          "portal": "shop"
+        },
+        {
+          "id": "door_arcade",
+          "name": "电玩城",
+          "icon": "★",
+          "x": 760,
+          "y": 355,
+          "portal": "arcade"
+        },
+        {
+          "id": "door_restaurant",
+          "name": "餐厅",
+          "icon": "♨",
+          "x": 895,
+          "y": 355,
+          "portal": "restaurant"
+        }
+      ],
+      "context": "town"
     },
     {
       "id": "shop",
@@ -41,14 +2403,236 @@
       "subtitle": "零花钱不多，但热饮和零食总在发光",
       "theme": "shop",
       "objects": [
-        {"id":"snack_shelf","name":"零食货架","icon":"▥","x":150,"y":245,"shop":"snack","uses":[{"id":"browse","label":"逛零食","duration":3,"stats":{"joy":3}}]},
-        {"id":"drink_fridge","name":"冷饮柜","icon":"▣","x":295,"y":240,"shop":"drink","uses":[{"id":"browse","label":"看看冷饮","duration":3,"stats":{"joy":2}}]},
-        {"id":"hot_cabinet","name":"热饮柜","icon":"♨","x":440,"y":240,"shop":"hotdrink","uses":[{"id":"browse","label":"看看热饮","duration":3,"stats":{"warmth":3,"joy":2}}]},
-        {"id":"daily_shelf","name":"日用品架","icon":"▦","x":585,"y":245,"shop":"daily","uses":[{"id":"browse","label":"逛日用品","duration":3,"stats":{"calm":2}}]},
-        {"id":"counter","name":"收银台","icon":"¥","x":735,"y":300,"uses":[{"id":"inspect","label":"看看袋子","duration":3,"stats":{"calm":1}}]},
-        {"id":"door_onsen","name":"去汤屋","icon":"♨","x":805,"y":355,"portal":"onsen"},
-        {"id":"door_park","name":"回公园","icon":"←","x":910,"y":355,"portal":"park"}
-      ]
+        {
+          "id": "snack_shelf",
+          "name": "零食货架",
+          "icon": "▥",
+          "x": 150,
+          "y": 245,
+          "shop": "snack",
+          "uses": [
+            {
+              "id": "browse",
+              "label": "逛零食",
+              "duration": 3,
+              "stats": {
+                "joy": 3
+              }
+            },
+            {
+              "id": "compare",
+              "label": "比较包装",
+              "duration": 2,
+              "stats": {
+                "calm": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "drink_fridge",
+          "name": "冷饮柜",
+          "icon": "▣",
+          "x": 295,
+          "y": 240,
+          "shop": "drink",
+          "uses": [
+            {
+              "id": "browse",
+              "label": "看看冷饮",
+              "duration": 3,
+              "stats": {
+                "joy": 2
+              }
+            },
+            {
+              "id": "cold",
+              "label": "吹一会儿冷气",
+              "duration": 2,
+              "stats": {
+                "warmth": -3,
+                "joy": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "hot_cabinet",
+          "name": "热饮柜",
+          "icon": "♨",
+          "x": 440,
+          "y": 240,
+          "shop": "hotdrink",
+          "uses": [
+            {
+              "id": "browse",
+              "label": "看看热饮",
+              "duration": 3,
+              "stats": {
+                "warmth": 3,
+                "joy": 2
+              }
+            },
+            {
+              "id": "warm_hands",
+              "label": "暖一暖手",
+              "duration": 2,
+              "stats": {
+                "warmth": 6,
+                "calm": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "daily_shelf",
+          "name": "日用品架",
+          "icon": "▦",
+          "x": 585,
+          "y": 245,
+          "shop": "daily",
+          "uses": [
+            {
+              "id": "browse",
+              "label": "逛日用品",
+              "duration": 3,
+              "stats": {
+                "calm": 2
+              }
+            },
+            {
+              "id": "organize",
+              "label": "把货架看整齐",
+              "duration": 2,
+              "stats": {
+                "calm": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "counter",
+          "name": "收银台",
+          "icon": "¥",
+          "x": 735,
+          "y": 300,
+          "uses": [
+            {
+              "id": "inspect",
+              "label": "看看袋子",
+              "duration": 3,
+              "stats": {
+                "calm": 1
+              }
+            },
+            {
+              "id": "receipt",
+              "label": "核对小票",
+              "duration": 2,
+              "stats": {
+                "calm": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "icecream_cabinet",
+          "name": "冰淇淋柜",
+          "icon": "❄",
+          "x": 90,
+          "y": 320,
+          "shop": "icecream",
+          "uses": [
+            {
+              "id": "browse",
+              "label": "看看冰淇淋",
+              "duration": 3,
+              "stats": {
+                "joy": 3
+              }
+            },
+            {
+              "id": "flavors",
+              "label": "数数有什么口味",
+              "duration": 2,
+              "stats": {
+                "joy": 2,
+                "calm": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "magazine_rack",
+          "name": "杂志架",
+          "icon": "▤",
+          "x": 300,
+          "y": 330,
+          "uses": [
+            {
+              "id": "read",
+              "label": "翻翻杂志",
+              "duration": 4,
+              "stats": {
+                "calm": 5,
+                "joy": 3
+              }
+            },
+            {
+              "id": "cover",
+              "label": "看封面照片",
+              "duration": 2,
+              "stats": {
+                "joy": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "food_warmer",
+          "name": "热食保温柜",
+          "icon": "♨",
+          "x": 470,
+          "y": 330,
+          "uses": [
+            {
+              "id": "smell",
+              "label": "闻闻热包子",
+              "duration": 3,
+              "stats": {
+                "satiety": 5,
+                "warmth": 4
+              }
+            },
+            {
+              "id": "wait",
+              "label": "等下一笼出炉",
+              "duration": 3,
+              "stats": {
+                "satiety": 3,
+                "calm": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "door_onsen",
+          "name": "去汤屋",
+          "icon": "♨",
+          "x": 805,
+          "y": 355,
+          "portal": "onsen"
+        },
+        {
+          "id": "door_park",
+          "name": "回公园",
+          "icon": "←",
+          "x": 910,
+          "y": 355,
+          "portal": "park"
+        }
+      ],
+      "context": "town"
     },
     {
       "id": "onsen",
@@ -56,13 +2640,210 @@
       "subtitle": "水汽把疲惫慢慢藏进石头缝里",
       "theme": "onsen",
       "objects": [
-        {"id":"onsen_locker","name":"更衣竹篮","icon":"▤","x":125,"y":255,"uses":[{"id":"change","label":"换上浴衣","duration":3,"stats":{"calm":3,"warmth":5}}]},
-        {"id":"onsen_pool","name":"温泉大池","icon":"≈","x":285,"y":285,"uses":[{"id":"swim","label":"游一会儿","duration":7,"stats":{"joy":8,"energy":-3,"warmth":18}}]},
-        {"id":"onsen_soak","name":"浅池石座","icon":"◉","x":455,"y":285,"uses":[{"id":"soak","label":"安静泡泡","duration":6,"stats":{"calm":12,"warmth":35,"energy":5}}]},
-        {"id":"onsen_shower","name":"淋浴隔间","icon":"☂","x":615,"y":255,"uses":[{"id":"shower","label":"冲个澡","duration":4,"stats":{"energy":6,"calm":5,"warmth":20}}]},
-        {"id":"onsen_bench","name":"木长凳","icon":"▤","x":750,"y":285,"uses":[{"id":"rest","label":"坐着歇会儿","duration":4,"stats":{"calm":7,"energy":3}}]},
-        {"id":"door_shop","name":"回小卖部","icon":"←","x":900,"y":355,"portal":"shop"}
-      ]
+        {
+          "id": "onsen_locker",
+          "name": "更衣竹篮",
+          "icon": "▤",
+          "x": 125,
+          "y": 255,
+          "uses": [
+            {
+              "id": "change",
+              "label": "换上浴衣",
+              "duration": 3,
+              "stats": {
+                "calm": 3,
+                "warmth": 5
+              }
+            },
+            {
+              "id": "fold",
+              "label": "把衣服叠好",
+              "duration": 2,
+              "stats": {
+                "calm": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "onsen_pool",
+          "name": "温泉大池",
+          "icon": "≈",
+          "x": 285,
+          "y": 285,
+          "uses": [
+            {
+              "id": "swim",
+              "label": "游一会儿",
+              "duration": 7,
+              "stats": {
+                "joy": 8,
+                "energy": -3,
+                "warmth": 18
+              }
+            },
+            {
+              "id": "edge",
+              "label": "池边安静坐着",
+              "duration": 4,
+              "stats": {
+                "calm": 7,
+                "warmth": 12
+              }
+            }
+          ]
+        },
+        {
+          "id": "onsen_soak",
+          "name": "浅池石座",
+          "icon": "◉",
+          "x": 455,
+          "y": 285,
+          "uses": [
+            {
+              "id": "soak",
+              "label": "安静泡泡",
+              "duration": 6,
+              "stats": {
+                "calm": 12,
+                "warmth": 35,
+                "energy": 5
+              }
+            },
+            {
+              "id": "listen",
+              "label": "闭眼听水声",
+              "duration": 4,
+              "stats": {
+                "calm": 10,
+                "warmth": 8
+              }
+            }
+          ]
+        },
+        {
+          "id": "onsen_shower",
+          "name": "淋浴隔间",
+          "icon": "☂",
+          "x": 615,
+          "y": 255,
+          "uses": [
+            {
+              "id": "shower",
+              "label": "冲个澡",
+              "duration": 4,
+              "stats": {
+                "energy": 6,
+                "calm": 5,
+                "warmth": 20
+              }
+            },
+            {
+              "id": "steam",
+              "label": "让水汽暖一会儿",
+              "duration": 3,
+              "stats": {
+                "warmth": 10,
+                "calm": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "onsen_bench",
+          "name": "木长凳",
+          "icon": "▤",
+          "x": 750,
+          "y": 285,
+          "uses": [
+            {
+              "id": "rest",
+              "label": "坐着歇会儿",
+              "duration": 4,
+              "stats": {
+                "calm": 7,
+                "energy": 3
+              }
+            },
+            {
+              "id": "cool",
+              "label": "吹吹风降温",
+              "duration": 3,
+              "stats": {
+                "warmth": -7,
+                "calm": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "cold_pool",
+          "name": "冷水池",
+          "icon": "≈",
+          "x": 85,
+          "y": 215,
+          "uses": [
+            {
+              "id": "dip",
+              "label": "试着踩一下",
+              "duration": 3,
+              "stats": {
+                "energy": 7,
+                "warmth": -5,
+                "calm": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "foot_bath",
+          "name": "石板足汤",
+          "icon": "◉",
+          "x": 305,
+          "y": 335,
+          "uses": [
+            {
+              "id": "soak_feet",
+              "label": "泡脚",
+              "duration": 5,
+              "stats": {
+                "energy": 6,
+                "calm": 8,
+                "warmth": 12
+              }
+            }
+          ]
+        },
+        {
+          "id": "onsen_milk",
+          "name": "汤屋冷饮台",
+          "icon": "▣",
+          "x": 770,
+          "y": 220,
+          "uses": [
+            {
+              "id": "milk",
+              "label": "喝一小瓶牛奶",
+              "duration": 3,
+              "stats": {
+                "hydration": 12,
+                "calm": 3,
+                "warmth": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "door_shop",
+          "name": "回小卖部",
+          "icon": "←",
+          "x": 900,
+          "y": 355,
+          "portal": "shop"
+        }
+      ],
+      "context": "town"
     },
     {
       "id": "arcade",
@@ -70,13 +2851,209 @@
       "subtitle": "木框机台亮着，猫爪刚好够到按钮",
       "theme": "arcade",
       "objects": [
-        {"id":"claw_machine","name":"毛线团抓抓机","icon":"◉","x":155,"y":260,"uses":[{"id":"play","label":"抓毛线团","duration":5,"outcomes":[{"text":"抓到了一团薄荷色毛线","stats":{"joy":10},"wallet":4},{"text":"爪子松了一下，毛线团滚回去了","stats":{"joy":4},"wallet":-2}]}]},
-        {"id":"rhythm_machine","name":"猫爪节拍机","icon":"♫","x":310,"y":255,"uses":[{"id":"play","label":"拍一局节拍","duration":5,"outcomes":[{"text":"节拍全中，拿了小奖章","stats":{"joy":12,"energy":-2},"wallet":5},{"text":"最后两拍踩空了","stats":{"joy":5,"energy":-2},"wallet":-2}]}]},
-        {"id":"memory_machine","name":"翻牌记忆机","icon":"▧","x":465,"y":255,"uses":[{"id":"play","label":"玩翻牌记忆","duration":5,"outcomes":[{"text":"把八张猫爪牌全记住了","stats":{"joy":9,"calm":3},"wallet":4},{"text":"有一对牌记混了","stats":{"joy":5,"calm":2},"wallet":-2}]}]},
-        {"id":"arcade_snack","name":"爆米花机","icon":"♨","x":620,"y":285,"uses":[{"id":"snack","label":"买杯爆米花","duration":3,"stats":{"satiety":14,"joy":5},"wallet":-3}]},
-        {"id":"prize_shelf","name":"奖品柜","icon":"♛","x":760,"y":250,"uses":[{"id":"look","label":"看看奖品","duration":3,"stats":{"joy":4}}]},
-        {"id":"door_park","name":"回公园","icon":"←","x":900,"y":355,"portal":"park"}
-      ]
+        {
+          "id": "claw_machine",
+          "name": "毛线团抓抓机",
+          "icon": "◉",
+          "x": 155,
+          "y": 260,
+          "uses": [
+            {
+              "id": "play",
+              "label": "抓毛线团",
+              "duration": 5,
+              "outcomes": [
+                {
+                  "text": "抓到了一团薄荷色毛线",
+                  "stats": {
+                    "joy": 10
+                  },
+                  "wallet": 4
+                },
+                {
+                  "text": "爪子松了一下，毛线团滚回去了",
+                  "stats": {
+                    "joy": 4
+                  },
+                  "wallet": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rhythm_machine",
+          "name": "猫爪节拍机",
+          "icon": "♫",
+          "x": 310,
+          "y": 255,
+          "uses": [
+            {
+              "id": "play",
+              "label": "拍一局节拍",
+              "duration": 5,
+              "outcomes": [
+                {
+                  "text": "节拍全中，拿了小奖章",
+                  "stats": {
+                    "joy": 12,
+                    "energy": -2
+                  },
+                  "wallet": 5
+                },
+                {
+                  "text": "最后两拍踩空了",
+                  "stats": {
+                    "joy": 5,
+                    "energy": -2
+                  },
+                  "wallet": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "memory_machine",
+          "name": "翻牌记忆机",
+          "icon": "▧",
+          "x": 455,
+          "y": 255,
+          "mini": "memory"
+        },
+        {
+          "id": "mine_machine",
+          "name": "猫爪扫雷机",
+          "icon": "✹",
+          "x": 590,
+          "y": 255,
+          "mini": "mines"
+        },
+        {
+          "id": "arcade_snack",
+          "name": "爆米花机",
+          "icon": "♨",
+          "x": 470,
+          "y": 320,
+          "uses": [
+            {
+              "id": "snack",
+              "label": "买杯爆米花",
+              "duration": 3,
+              "stats": {
+                "satiety": 14,
+                "joy": 5
+              },
+              "wallet": -3
+            }
+          ]
+        },
+        {
+          "id": "prize_shelf",
+          "name": "奖品柜",
+          "icon": "♛",
+          "x": 690,
+          "y": 250,
+          "prize_shop": true,
+          "uses": [
+            {
+              "id": "look",
+              "label": "看看奖品",
+              "duration": 3,
+              "stats": {
+                "joy": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "photo_booth",
+          "name": "猫耳拍立得",
+          "icon": "◫",
+          "x": 95,
+          "y": 330,
+          "uses": [
+            {
+              "id": "photo",
+              "label": "拍一张猫耳合影",
+              "duration": 4,
+              "stats": {
+                "joy": 8,
+                "calm": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "ticket_counter",
+          "name": "兑奖窗口",
+          "icon": "★",
+          "x": 245,
+          "y": 330,
+          "uses": [
+            {
+              "id": "trade",
+              "label": "数一数奖票",
+              "duration": 3,
+              "stats": {
+                "joy": 2,
+                "calm": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "capsule_machine",
+          "name": "扭蛋机",
+          "icon": "◉",
+          "x": 650,
+          "y": 330,
+          "uses": [
+            {
+              "id": "capsule",
+              "label": "扭一个猫爪扭蛋",
+              "duration": 3,
+              "outcomes": [
+                {
+                  "text": "扭到了薄荷色猫爪挂件",
+                  "stats": {
+                    "joy": 9
+                  },
+                  "wallet": -2
+                },
+                {
+                  "text": "扭到一枚重复的星星徽章",
+                  "stats": {
+                    "joy": 4
+                  },
+                  "wallet": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "board_table",
+          "name": "棋盘桌",
+          "icon": "▦",
+          "x": 800,
+          "y": 270,
+          "games": [
+            "gomoku",
+            "xiangqi",
+            "chess"
+          ]
+        },
+        {
+          "id": "door_park",
+          "name": "回公园",
+          "icon": "←",
+          "x": 900,
+          "y": 355,
+          "portal": "park"
+        }
+      ],
+      "context": "town"
     },
     {
       "id": "restaurant",
@@ -84,33 +3061,517 @@
       "subtitle": "后厨有热气，窗边留着两个人的位置",
       "theme": "restaurant",
       "objects": [
-        {"id":"menu_board","name":"今日菜单","icon":"▤","x":140,"y":250,"menu":"restaurant","uses":[{"id":"look","label":"看看菜单","duration":3,"stats":{"joy":2}}]},
-        {"id":"restaurant_counter","name":"点餐台","icon":"¥","x":295,"y":295,"menu":"restaurant","uses":[{"id":"inspect","label":"看看取餐口","duration":3,"stats":{"calm":1}}]},
-        {"id":"kitchen","name":"开放后厨","icon":"♨","x":445,"y":255,"uses":[{"id":"watch","label":"看厨师做菜","duration":4,"stats":{"joy":4}}]},
-        {"id":"window_table","name":"窗边小桌","icon":"◫","x":610,"y":285,"uses":[{"id":"sit","label":"坐一会儿","duration":4,"stats":{"calm":7,"energy":3}}]},
-        {"id":"host_stand","name":"双人桌","icon":"▤","x":760,"y":285,"uses":[{"id":"wait","label":"等主人一起坐","duration":5,"stats":{"joy":4,"calm":4}}]},
-        {"id":"door_park","name":"回公园","icon":"←","x":900,"y":355,"portal":"park"}
-      ]
+        {
+          "id": "menu_board",
+          "name": "今日菜单",
+          "icon": "▤",
+          "x": 140,
+          "y": 250,
+          "menu": "restaurant",
+          "uses": [
+            {
+              "id": "look",
+              "label": "看看菜单",
+              "duration": 3,
+              "stats": {
+                "joy": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "restaurant_counter",
+          "name": "点餐台",
+          "icon": "¥",
+          "x": 295,
+          "y": 295,
+          "menu": "restaurant",
+          "uses": [
+            {
+              "id": "inspect",
+              "label": "看看取餐口",
+              "duration": 3,
+              "stats": {
+                "calm": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "kitchen",
+          "name": "开放后厨",
+          "icon": "♨",
+          "x": 445,
+          "y": 255,
+          "uses": [
+            {
+              "id": "watch",
+              "label": "看厨师做菜",
+              "duration": 4,
+              "stats": {
+                "joy": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "window_table",
+          "name": "窗边小桌",
+          "icon": "◫",
+          "x": 610,
+          "y": 285,
+          "uses": [
+            {
+              "id": "sit",
+              "label": "坐一会儿",
+              "duration": 4,
+              "stats": {
+                "calm": 7,
+                "energy": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "host_stand",
+          "name": "双人桌",
+          "icon": "▤",
+          "x": 760,
+          "y": 285,
+          "uses": [
+            {
+              "id": "wait",
+              "label": "等主人一起坐",
+              "duration": 5,
+              "stats": {
+                "joy": 4,
+                "calm": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "dessert_cart",
+          "name": "甜品车",
+          "icon": "♡",
+          "x": 120,
+          "y": 350,
+          "uses": [
+            {
+              "id": "look",
+              "label": "看看今天的甜品",
+              "duration": 3,
+              "stats": {
+                "joy": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "water_station",
+          "name": "自助饮水台",
+          "icon": "◌",
+          "x": 815,
+          "y": 220,
+          "uses": [
+            {
+              "id": "drink",
+              "label": "接一杯温水",
+              "duration": 2,
+              "stats": {
+                "hydration": 14,
+                "warmth": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "door_park",
+          "name": "回公园",
+          "icon": "←",
+          "x": 900,
+          "y": 355,
+          "portal": "park"
+        }
+      ],
+      "context": "town"
     }
   ],
   "products": [
-    {"id":"gummy","name":"草莓软糖","price":4,"shelf":"snack","kind":"eat","satiety":12,"joy":5},
-    {"id":"bread","name":"奶油面包","price":5,"shelf":"snack","kind":"eat","satiety":22,"joy":4},
-    {"id":"cat_cookie","name":"猫爪饼干","price":4,"shelf":"snack","kind":"eat","satiety":10,"joy":6},
-    {"id":"chips","name":"海苔薯片","price":6,"shelf":"snack","kind":"eat","satiety":14,"joy":4},
-    {"id":"water","name":"矿泉水","price":2,"shelf":"drink","kind":"drink","hydration":28,"joy":1},
-    {"id":"milk","name":"草莓牛奶","price":5,"shelf":"drink","kind":"drink","hydration":20,"satiety":8,"joy":5},
-    {"id":"tea","name":"柠檬茶","price":4,"shelf":"drink","kind":"drink","hydration":22,"joy":3},
-    {"id":"hot_milk","name":"热牛奶","price":5,"shelf":"hotdrink","kind":"drink","hydration":16,"warmth":14,"joy":5},
-    {"id":"hot_cocoa","name":"热可可","price":6,"shelf":"hotdrink","kind":"drink","hydration":16,"warmth":16,"joy":7},
-    {"id":"hot_tea","name":"蜂蜜热茶","price":4,"shelf":"hotdrink","kind":"drink","hydration":18,"warmth":12,"calm":4},
-    {"id":"umbrella","name":"透明雨伞","price":15,"shelf":"daily","kind":"use","keep":true,"joy":2},
-    {"id":"tissue","name":"小包纸巾","price":2,"shelf":"daily","kind":"use","calm":2},
-    {"id":"notebook","name":"小笔记本","price":6,"shelf":"daily","kind":"use","keep":true,"calm":4},
-    {"id":"rice","name":"热汤白饭","price":5,"shelf":"restaurant","kind":"eat","meal_seconds":4,"satiety":30,"warmth":8,"joy":4},
-    {"id":"fried_rice","name":"黄金蛋炒饭","price":8,"shelf":"restaurant","kind":"eat","meal_seconds":5,"satiety":45,"joy":7},
-    {"id":"ramen","name":"热汤猫耳面","price":10,"shelf":"restaurant","kind":"eat","meal_seconds":5,"satiety":52,"warmth":12,"joy":8},
-    {"id":"curry","name":"猫爪咖喱饭","price":12,"shelf":"restaurant","kind":"eat","meal_seconds":6,"satiety":60,"joy":9},
-    {"id":"burger","name":"芝士汉堡","price":11,"shelf":"restaurant","kind":"eat","meal_seconds":5,"satiety":54,"joy":7}
-  ]
+    {
+      "id": "gummy",
+      "name": "草莓软糖",
+      "price": 4,
+      "shelf": "snack",
+      "kind": "eat",
+      "satiety": 12,
+      "joy": 5
+    },
+    {
+      "id": "bread",
+      "name": "奶油面包",
+      "price": 5,
+      "shelf": "snack",
+      "kind": "eat",
+      "satiety": 22,
+      "joy": 4
+    },
+    {
+      "id": "cat_cookie",
+      "name": "猫爪饼干",
+      "price": 4,
+      "shelf": "snack",
+      "kind": "eat",
+      "satiety": 10,
+      "joy": 6
+    },
+    {
+      "id": "chips",
+      "name": "海苔薯片",
+      "price": 6,
+      "shelf": "snack",
+      "kind": "eat",
+      "satiety": 14,
+      "joy": 4
+    },
+    {
+      "id": "water",
+      "name": "矿泉水",
+      "price": 2,
+      "shelf": "drink",
+      "kind": "drink",
+      "hydration": 28,
+      "joy": 1
+    },
+    {
+      "id": "milk",
+      "name": "草莓牛奶",
+      "price": 5,
+      "shelf": "drink",
+      "kind": "drink",
+      "hydration": 20,
+      "satiety": 8,
+      "joy": 5
+    },
+    {
+      "id": "tea",
+      "name": "柠檬茶",
+      "price": 4,
+      "shelf": "drink",
+      "kind": "drink",
+      "hydration": 22,
+      "joy": 3
+    },
+    {
+      "id": "hot_milk",
+      "name": "热牛奶",
+      "price": 5,
+      "shelf": "hotdrink",
+      "kind": "drink",
+      "hydration": 16,
+      "warmth": 14,
+      "joy": 5
+    },
+    {
+      "id": "hot_cocoa",
+      "name": "热可可",
+      "price": 6,
+      "shelf": "hotdrink",
+      "kind": "drink",
+      "hydration": 16,
+      "warmth": 16,
+      "joy": 7
+    },
+    {
+      "id": "hot_tea",
+      "name": "蜂蜜热茶",
+      "price": 4,
+      "shelf": "hotdrink",
+      "kind": "drink",
+      "hydration": 18,
+      "warmth": 12,
+      "calm": 4
+    },
+    {
+      "id": "umbrella",
+      "name": "透明雨伞",
+      "price": 15,
+      "shelf": "daily",
+      "kind": "use",
+      "keep": true,
+      "joy": 2
+    },
+    {
+      "id": "tissue",
+      "name": "小包纸巾",
+      "price": 2,
+      "shelf": "daily",
+      "kind": "use",
+      "calm": 2
+    },
+    {
+      "id": "notebook",
+      "name": "小笔记本",
+      "price": 6,
+      "shelf": "daily",
+      "kind": "use",
+      "keep": true,
+      "calm": 4
+    },
+    {
+      "id": "rice",
+      "name": "热汤白饭",
+      "price": 5,
+      "shelf": "restaurant",
+      "kind": "eat",
+      "meal_seconds": 4,
+      "satiety": 30,
+      "warmth": 8,
+      "joy": 4
+    },
+    {
+      "id": "fried_rice",
+      "name": "黄金蛋炒饭",
+      "price": 8,
+      "shelf": "restaurant",
+      "kind": "eat",
+      "meal_seconds": 5,
+      "satiety": 45,
+      "joy": 7
+    },
+    {
+      "id": "ramen",
+      "name": "热汤猫耳面",
+      "price": 10,
+      "shelf": "restaurant",
+      "kind": "eat",
+      "meal_seconds": 5,
+      "satiety": 52,
+      "warmth": 12,
+      "joy": 8
+    },
+    {
+      "id": "curry",
+      "name": "猫爪咖喱饭",
+      "price": 12,
+      "shelf": "restaurant",
+      "kind": "eat",
+      "meal_seconds": 6,
+      "satiety": 60,
+      "joy": 9
+    },
+    {
+      "id": "burger",
+      "name": "芝士汉堡",
+      "price": 11,
+      "shelf": "restaurant",
+      "kind": "eat",
+      "meal_seconds": 5,
+      "satiety": 54,
+      "joy": 7
+    },
+    {
+      "id": "pudding",
+      "name": "焦糖布丁",
+      "price": 5,
+      "shelf": "snack",
+      "kind": "eat",
+      "satiety": 11,
+      "joy": 7
+    },
+    {
+      "id": "cat_cake",
+      "name": "猫脸小蛋糕",
+      "price": 7,
+      "shelf": "snack",
+      "kind": "eat",
+      "satiety": 16,
+      "joy": 9
+    },
+    {
+      "id": "corn_chips",
+      "name": "玉米脆片",
+      "price": 5,
+      "shelf": "snack",
+      "kind": "eat",
+      "satiety": 13,
+      "joy": 4
+    },
+    {
+      "id": "soda",
+      "name": "葡萄气泡水",
+      "price": 4,
+      "shelf": "drink",
+      "kind": "drink",
+      "hydration": 24,
+      "joy": 5
+    },
+    {
+      "id": "barley_tea",
+      "name": "冰麦茶",
+      "price": 3,
+      "shelf": "drink",
+      "kind": "drink",
+      "hydration": 25,
+      "calm": 3
+    },
+    {
+      "id": "ginger_tea",
+      "name": "蜂蜜姜茶",
+      "price": 5,
+      "shelf": "hotdrink",
+      "kind": "drink",
+      "hydration": 15,
+      "warmth": 18,
+      "calm": 4
+    },
+    {
+      "id": "comb",
+      "name": "猫爪梳子",
+      "price": 8,
+      "shelf": "daily",
+      "kind": "use",
+      "keep": true,
+      "joy": 5,
+      "calm": 2
+    },
+    {
+      "id": "postcard",
+      "name": "公园明信片",
+      "price": 3,
+      "shelf": "daily",
+      "kind": "use",
+      "keep": true,
+      "joy": 3,
+      "calm": 2
+    },
+    {
+      "id": "soap",
+      "name": "花香香皂",
+      "price": 4,
+      "shelf": "daily",
+      "kind": "use",
+      "warmth": 5,
+      "calm": 5
+    },
+    {
+      "id": "icecream",
+      "name": "香草猫爪冰淇淋",
+      "price": 6,
+      "shelf": "icecream",
+      "kind": "eat",
+      "satiety": 10,
+      "joy": 9
+    },
+    {
+      "id": "popsicle",
+      "name": "莓果冰棒",
+      "price": 4,
+      "shelf": "icecream",
+      "kind": "eat",
+      "satiety": 7,
+      "hydration": 7,
+      "joy": 6
+    },
+    {
+      "id": "tomato_egg",
+      "name": "番茄炒蛋盖饭",
+      "price": 9,
+      "shelf": "restaurant",
+      "kind": "eat",
+      "meal_seconds": 5,
+      "satiety": 42,
+      "warmth": 7,
+      "joy": 7
+    },
+    {
+      "id": "kung_pao",
+      "name": "宫保鸡丁饭",
+      "price": 12,
+      "shelf": "restaurant",
+      "kind": "eat",
+      "meal_seconds": 6,
+      "satiety": 52,
+      "warmth": 8,
+      "joy": 8
+    },
+    {
+      "id": "sushi",
+      "name": "寿司拼盘",
+      "price": 14,
+      "shelf": "restaurant",
+      "kind": "eat",
+      "meal_seconds": 5,
+      "satiety": 35,
+      "calm": 4,
+      "joy": 8
+    },
+    {
+      "id": "cutlet_curry",
+      "name": "猪排咖喱饭",
+      "price": 14,
+      "shelf": "restaurant",
+      "kind": "eat",
+      "meal_seconds": 6,
+      "satiety": 60,
+      "warmth": 8,
+      "joy": 9
+    },
+    {
+      "id": "chicken_fries",
+      "name": "香脆炸鸡薯条",
+      "price": 13,
+      "shelf": "restaurant",
+      "kind": "eat",
+      "meal_seconds": 5,
+      "satiety": 62,
+      "joy": 9
+    },
+    {
+      "id": "pizza",
+      "name": "意式香肠披萨",
+      "price": 12,
+      "shelf": "restaurant",
+      "kind": "eat",
+      "meal_seconds": 6,
+      "satiety": 52,
+      "warmth": 6,
+      "joy": 8
+    }
+  ],
+  "house_map": {
+    "entry": "home",
+    "links": [
+      {
+        "from": "home",
+        "to": "living",
+        "door": "door_living",
+        "locked_by": null
+      },
+      {
+        "from": "living",
+        "to": "bedroom",
+        "door": "door_bedroom",
+        "locked_by": null
+      },
+      {
+        "from": "living",
+        "to": "kitchen",
+        "door": "door_kitchen",
+        "locked_by": null
+      },
+      {
+        "from": "living",
+        "to": "bathroom",
+        "door": "door_bathroom",
+        "locked_by": null
+      },
+      {
+        "from": "living",
+        "to": "balcony",
+        "door": "door_balcony",
+        "locked_by": null
+      }
+    ]
+  }
 }
