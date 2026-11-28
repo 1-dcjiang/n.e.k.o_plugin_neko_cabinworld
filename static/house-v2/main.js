@@ -660,6 +660,7 @@ function rotateSelected() {
   );
   persistFurniture(record, placed);
   world.selectObject(selectedId);
+  world.rebuildNavigation();
   needsRender = true;
 }
 
